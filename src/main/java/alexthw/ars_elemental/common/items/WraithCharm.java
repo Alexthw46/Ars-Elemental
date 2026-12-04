@@ -16,6 +16,10 @@ import net.minecraft.world.phys.Vec3;
 
 public class WraithCharm extends AbstractSummonCharm {
 
+    public WraithCharm(Properties props) {
+        super(props.component(DataComponentRegistry.PERSISTENT_FAMILIAR_DATA, new PersistentFamiliarData().setColor("green")));
+    }
+
     @Override
     public InteractionResult useOnBlock(UseOnContext context, Level world, BlockPos pos) {
         if (world.getBlockState(pos).getBlock() == Blocks.ENCHANTING_TABLE) {

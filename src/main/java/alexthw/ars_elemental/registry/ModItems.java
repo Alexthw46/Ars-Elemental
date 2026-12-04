@@ -236,7 +236,7 @@ public class ModItems {
         SIREN_CHARM = ITEMS.register("siren_charm", () -> new SirenCharm(itemProps()));
         FIRENANDO_CHARM = ITEMS.register("firenando_charm", () -> new FirenandoCharm(itemProps()));
         FLASHJACK_CHARM = ITEMS.register("flashjack_charm", () -> new FlashjackCharm(itemProps()));
-        WRAITH_CHARM = ITEMS.register("wraith_charm", () -> new WraithCharm());
+        WRAITH_CHARM = ITEMS.register("wraith_charm", () -> new WraithCharm(itemProps()));
 
         DEBUG_ICON = ITEMS.register("debug", () -> new Debugger(new Item.Properties()));
         MARK_OF_MASTERY = (DeferredItem<Item>) ITEMS.register("mark_of_mastery", () -> new Item(itemProps()));
