@@ -39,6 +39,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -88,7 +89,7 @@ public class AETagsProvider {
             tag(ModRegistry.SOULBOUND_ABLE).add(Items.WRITABLE_BOOK, Items.WRITTEN_BOOK, ModItems.CURIO_BAG.get(), ModItems.CASTER_BAG.get());
             tag(CURIO_SPELL_FOCUS).add(ModItems.AIR_FOCUS.get(), ModItems.FIRE_FOCUS.get(), ModItems.EARTH_FOCUS.get(), ModItems.NECRO_FOCUS.get(), ModItems.WATER_FOCUS.get(), ModItems.LESSER_AIR_FOCUS.get(), ModItems.LESSER_FIRE_FOCUS.get(), ModItems.LESSER_EARTH_FOCUS.get(), ModItems.LESSER_WATER_FOCUS.get());
             tag(CURIO_BANGLE).add(ModItems.AIR_BANGLE.get(), ModItems.FIRE_BANGLE.get(), ModItems.EARTH_BANGLE.get(), ModItems.WATER_BANGLE.get(), ModItems.ENCHANTER_BANGLE.get(), ModItems.ANIMA_BANGLE.get(), ModItems.SUMMON_BANGLE.get());
-            tag(SUMMON_SHARDS).add(ModItems.SIREN_SHARDS.get(), ItemsRegistry.DRYGMY_SHARD.get(), ItemsRegistry.STARBUNCLE_SHARD.get(), ItemsRegistry.WIXIE_SHARD.get(), ItemsRegistry.WHIRLISPRIG_SHARDS.get(), ModItems.FLASHJACK_SHARDS.get());
+            tag(SUMMON_SHARDS).add(ModItems.SIREN_SHARDS.get(), ItemsRegistry.DRYGMY_SHARD.get(), ItemsRegistry.STARBUNCLE_SHARD.get(), ItemsRegistry.WIXIE_SHARD.get(), ItemsRegistry.WHIRLISPRIG_SHARDS.get(), ModItems.FLASHJACK_SHARDS.get(), ModItems.WRAITH_SHARDS.get());
             tag(PRISM_LENS).add(ModItems.ARC_LENS.get(), ModItems.HOMING_LENS.get(), ModItems.RGB_LENS.get(), ModItems.PIERCE_LENS.get(), ModItems.ACC_LENS.get(), ModItems.DEC_LENS.get(), ModItems.CHAIN_LENS.get());
 
             this.copy(BlockTags.SAPLINGS, ItemTags.SAPLINGS);
@@ -178,9 +179,10 @@ public class AETagsProvider {
 
         @Override
         protected void addTags(HolderLookup.@NotNull Provider provider) {
-            addPickMineable(1, ModItems.WATER_UPSTREAM_BLOCK.get(), ModItems.AIR_UPSTREAM_BLOCK.get(), ModItems.LAVA_UPSTREAM_BLOCK.get(), ModItems.MERMAID_ROCK.get());
+            addPickMineable(1, ModItems.WATER_UPSTREAM_BLOCK.get(), ModItems.AIR_UPSTREAM_BLOCK.get(), ModItems.LAVA_UPSTREAM_BLOCK.get(), ModItems.MERMAID_ROCK.get(), ModItems.SOUL_BRAZIER.get());
             addPickMineable(0, ModItems.SPELL_MIRROR.get(), ModItems.AIR_TURRET.get(), ModItems.FIRE_TURRET.get(), ModItems.EARTH_TURRET.get(), ModItems.WATER_TURRET.get(), ModItems.SHAPING_TURRET.get(), ModItems.ADVANCED_PRISM.get());
             addPickMineable(0, ModItems.AIR_RELAY.get(), ModItems.FIRE_RELAY.get(), ModItems.EARTH_RELAY.get(), ModItems.WATER_RELAY.get());
+            addPickMineable(3, ModItems.WRAITH_ALTAR.get());
             logsTag(ModItems.FLASHING_ARCHWOOD_LOG.get(),
                     ModItems.FLASHING_ARCHWOOD.get(),
                     ModItems.FLASHING_ARCHWOOD_STRIPPED.get(),
@@ -243,6 +245,7 @@ public class AETagsProvider {
 
         public static final TagKey<Biome> FLASHJACK_SPAWN_TAG = TagKey.create(Registries.BIOME, prefix("flashjack_spawn"));
         public static final TagKey<Biome> SIREN_SPAWN_TAG = TagKey.create(Registries.BIOME, prefix("siren_spawn"));
+        public static final TagKey<Biome> WRAITH_SPAWN_TAG = TagKey.create(Registries.BIOME, prefix("wraith_spawn"));
         public static final TagKey<Biome> FLASHING_BIOME = TagKey.create(Registries.BIOME, prefix("flashing_biome"));
         public static final TagKey<Biome> FLASHING_TREE_COMMON_BIOME = TagKey.create(Registries.BIOME, prefix("flashing_tree_biome"));
         public static final TagKey<Biome> HAS_LIBRARY = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("ars_additions", "has_structure/arcane_library"));
@@ -256,6 +259,7 @@ public class AETagsProvider {
         protected void addTags(HolderLookup.@NotNull Provider provider) {
             this.tag(FLASHJACK_SPAWN_TAG).addTag(Tags.Biomes.IS_MOUNTAIN_PEAK).addTag(Tags.Biomes.IS_JUNGLE).addTag(BiomeTagProvider.ARCHWOOD_BIOME_TAG);
             this.tag(SIREN_SPAWN_TAG).addTag(BiomeTags.PRODUCES_CORALS_FROM_BONEMEAL).addOptionalTag(BiomeTagProvider.ARCHWOOD_BIOME_TAG.location());
+            this.tag(WRAITH_SPAWN_TAG).add(Biomes.SOUL_SAND_VALLEY).addOptional(ModWorldgen.Biomes.VEXING_CAVES_KEY.location());
             this.tag(FLASHING_BIOME).addOptional(ModWorldgen.Biomes.FLASHING_FOREST_KEY.location());
             this.tag(FLASHING_TREE_COMMON_BIOME).addOptional(BiomeRegistry.ARCHWOOD_FOREST.location());
             this.tag(BiomeTags.IS_MOUNTAIN).addOptional(ModWorldgen.Biomes.FLASHING_FOREST_KEY.location());
@@ -325,12 +329,12 @@ public class AETagsProvider {
 
         @Override
         protected void addTags(HolderLookup.@NotNull Provider provider) {
-            this.tag(EntityTags.MAGIC_FIND).add(SIREN_ENTITY.get(), FLASHJACK_ENTITY.get());
+            this.tag(EntityTags.MAGIC_FIND).add(SIREN_ENTITY.get(), FLASHJACK_ENTITY.get(), WRAITH_ENTITY.get());
             this.tag(EntityTags.MAGIC_FIND).add(AIR_MAGE.get(), FIRE_MAGE.get(), EARTH_MAGE.get(), WATER_MAGE.get());
-            this.tag(EntityTags.FAMILIAR).add(FIRENANDO_FAMILIAR.get(), SIREN_FAMILIAR.get(), FLASHJACK_FAMILIAR.get());
+            this.tag(EntityTags.FAMILIAR).add(FIRENANDO_FAMILIAR.get(), SIREN_FAMILIAR.get(), FLASHJACK_FAMILIAR.get(), WRAITH_FAMILIAR.get());
             this.tag(ModRegistry.AERIAL).add(EntityType.PHANTOM, EntityType.WITHER, EntityType.BAT, EntityType.ALLAY, EntityType.ENDER_DRAGON, EntityType.PARROT, EntityType.GHAST, EntityType.VEX, EntityType.BEE, ModEntities.WILDEN_STALKER.get(), ModEntities.WILDEN_BOSS.get(), FLASHJACK_ENTITY.get());
             this.tag(ModRegistry.FIERY).add(EntityType.ENDER_DRAGON);
-            this.tag(EntityTypeTags.UNDEAD).add(EntityType.GHAST);
+            this.tag(EntityTypeTags.UNDEAD).add(EntityType.GHAST).add(WRAITH_ENTITY.get());
             this.tag(EntityTypeTags.AQUATIC).add(EntityType.FROG, EntityType.DROWNED);
             this.tag(EntityTypeTags.ARTHROPOD).add(BEE_SUMMON.get());
             this.tag(EntityTypeTags.FROG_FOOD).add(SLIME_SUMMON.get());

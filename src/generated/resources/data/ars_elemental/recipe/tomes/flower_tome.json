@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 55,
     "g": 250,
-    "id": "ars_nouveau:constant",
     "r": 50
   },
   "flavour_text": "May the venom become the seed of a flower that will blossom in undeath.",
@@ -16,9 +16,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 55,
       "g": 250,
-      "id": "ars_nouveau:constant",
       "r": 50
     },
     "name": "Poison Blossom",

@@ -6,6 +6,7 @@ import com.hollingsworth.arsnouveau.common.spell.augment.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -115,7 +116,7 @@ public class MethodCarianPhalanx extends ElementalAbstractForm {
         // Clean up any removed projectiles from the map
         cleanupRemovedPhalanx(casterUUID);
 
-        // Calculate number of projectiles (base 3 + Split augments)
+        // Calculate number of projectiles (base 1 + Split augments)
         int total = 1 + stats.getBuffCount(AugmentSplit.INSTANCE);
 
         // Get current phalanx count for this player
@@ -151,6 +152,7 @@ public class MethodCarianPhalanx extends ElementalAbstractForm {
 
         // Setup ignore predicates for targeting
         List<Predicate<LivingEntity>> ignorePredicates = MethodHomingProjectile.basicIgnores(caster, stats, context, resolver);
+        ignorePredicates.add(entity -> entity instanceof Player p && (p.isSpectator() || p.isCreative()));
 
         // Spawn each phalanx projectile
         List<EntityCarianPhalanx> newPhalanxList = new ArrayList<>();

@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 15,
     "g": 15,
-    "id": "ars_nouveau:constant",
     "r": 250
   },
   "flavour_text": "Summon a rideable Strider for a short time.",
@@ -17,9 +17,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 15,
       "g": 15,
-      "id": "ars_nouveau:constant",
       "r": 250
     },
     "name": "It's Striding Time",

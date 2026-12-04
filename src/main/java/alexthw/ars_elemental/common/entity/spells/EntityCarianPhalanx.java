@@ -1,7 +1,6 @@
 package alexthw.ars_elemental.common.entity.spells;
 
 import alexthw.ars_elemental.ArsNouveauRegistry;
-import alexthw.ars_elemental.client.phalanx.CPStyledProjectileModel;
 import alexthw.ars_elemental.common.glyphs.MethodCarianPhalanx;
 import alexthw.ars_elemental.registry.ModEntities;
 import com.hollingsworth.arsnouveau.api.event.SpellProjectileHitEvent;
@@ -32,8 +31,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.Comparator;
 import java.util.List;
@@ -47,6 +44,8 @@ public class EntityCarianPhalanx extends EntityProjectileSpell {
     public static final EntityDataAccessor<Integer> ACCELERATES = SynchedEntityData.defineId(EntityCarianPhalanx.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Float> AOE = SynchedEntityData.defineId(EntityCarianPhalanx.class, EntityDataSerializers.FLOAT);
     public static final EntityDataAccessor<Boolean> IS_LAUNCHED = SynchedEntityData.defineId(EntityCarianPhalanx.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Integer> TARGET_ID = SynchedEntityData.defineId(EntityCarianPhalanx.class, EntityDataSerializers.INT);
+
     // Formation constants
     private static final double FORMATION_DISTANCE = 0.2; // Distance behind player
     private static final double FORMATION_HEIGHT = 0.8;   // Height above player's head
@@ -189,6 +188,10 @@ public class EntityCarianPhalanx extends EntityProjectileSpell {
             if (target != null) {
                 launchAtTarget();
             }
+
+            if (!level.isClientSide) {
+                entityData.set(TARGET_ID, target == null ? -1 : target.getId());
+            }
         }
     }
 
@@ -234,6 +237,9 @@ public class EntityCarianPhalanx extends EntityProjectileSpell {
                     this.setPos(newPos.x, newPos.y, newPos.z);
                 }
             } else if (getState() == State.LAUNCHED) {
+                if (level.isClientSide) {
+                    target = level.getEntity(entityData.get(TARGET_ID)) instanceof LivingEntity living ? living : null;
+                }
                 // Home in on target
                 if (target != null && target.isAlive() && target.distanceToSqr(this) < 50 * 50) {
                     homeTo(target.blockPosition());
@@ -351,6 +357,7 @@ public class EntityCarianPhalanx extends EntityProjectileSpell {
         posZ += motionZ;
         this.setPos(posX, posY, posZ);
         this.setDeltaMovement(motionX, motionY, motionZ);
+        faceMovement();
     }
 
     @Override
@@ -431,6 +438,7 @@ public class EntityCarianPhalanx extends EntityProjectileSpell {
         pBuilder.define(AOE, 0f);
         pBuilder.define(LAST_POS, Vec3.ZERO);
         pBuilder.define(IS_LAUNCHED, false);
+        pBuilder.define(TARGET_ID, -1);
     }
 
     @Override
@@ -491,7 +499,8 @@ public class EntityCarianPhalanx extends EntityProjectileSpell {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         ProjectileTimeline timeline = this.resolver().spell.particleTimeline().get(ArsNouveauRegistry.PHALANX_TIMELINE.get());
         ModelProperty modelProperty = timeline.trailEffect.motion().propertyMap.get(ParticlePropertyRegistry.MODEL_PROPERTY.get());
-        if (CPStyledProjectileModel.ModelToAnim.getOrDefault(modelProperty.selectedResource, null) != null)
-            controllers.add(new AnimationController<>(this, "loopController", 0, (event) -> event.setAndContinue(RawAnimation.begin().thenPlay("run"))));
+        ModelProperty.AnimationConfig animationConfig = modelProperty.selectedResource.animationConfig();
+        if (animationConfig != null)
+            animationConfig.animationRegistrar().accept(controllers, this);
     }
 }

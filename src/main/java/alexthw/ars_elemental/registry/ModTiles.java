@@ -10,6 +10,8 @@ import alexthw.ars_elemental.common.blocks.relays.WaterSplitterRelayTile;
 import alexthw.ars_elemental.common.blocks.upstream.AirUpstreamTile;
 import alexthw.ars_elemental.common.blocks.upstream.MagmaUpstreamTile;
 import alexthw.ars_elemental.common.blocks.upstream.WaterUpstreamTile;
+import alexthw.ars_elemental.common.blocks.wraith_block.DisenchantingAltarTile;
+import alexthw.ars_elemental.common.blocks.wraith_block.SoulBrazierTile;
 import com.alexthw.sauce.registry.ModRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,6 +23,9 @@ import static alexthw.ars_elemental.ArsElemental.MODID;
 
 @SuppressWarnings("DataFlowIssue")
 public class ModTiles {
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoulBrazierTile>> SOUL_BRAZIER_TILE;
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DisenchantingAltarTile>> WRAITH_LECTERN_TILE;
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MermaidTile>> MERMAID_TILE;
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterUpstreamTile>> WATER_UPSTREAM_TILE;
@@ -37,6 +42,9 @@ public class ModTiles {
     public static final DeferredRegister<BlockEntityType<?>> TILES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, MODID);
 
     static {
+
+        SOUL_BRAZIER_TILE = TILES.register("wraith_brazier", () -> BlockEntityType.Builder.of(SoulBrazierTile::new, ModItems.SOUL_BRAZIER.get()).build(null));
+        WRAITH_LECTERN_TILE = TILES.register("wraith_altar", () -> BlockEntityType.Builder.of(DisenchantingAltarTile::new, ModItems.WRAITH_ALTAR.get()).build(null));
         MERMAID_TILE = TILES.register("mermaid_tile", () -> BlockEntityType.Builder.of(MermaidTile::new, ModItems.MERMAID_ROCK.get()).build(null));
         WATER_UPSTREAM_TILE = TILES.register("upstream_tile", () -> BlockEntityType.Builder.of(WaterUpstreamTile::new, ModItems.WATER_UPSTREAM_BLOCK.get()).build(null));
         LAVA_UPSTREAM_TILE = TILES.register("magma_upstream_tile", () -> BlockEntityType.Builder.of(MagmaUpstreamTile::new, ModItems.LAVA_UPSTREAM_BLOCK.get()).build(null));

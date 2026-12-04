@@ -12,6 +12,7 @@ import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.api.registry.RitualRegistry;
 import com.hollingsworth.arsnouveau.common.datagen.ItemTagProvider;
 import com.hollingsworth.arsnouveau.common.datagen.RecipeDatagen;
+import com.hollingsworth.arsnouveau.common.lib.LibBlockNames;
 import com.hollingsworth.arsnouveau.common.lib.RitualLib;
 import com.hollingsworth.arsnouveau.setup.registry.BlockRegistry;
 import com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry;
@@ -143,6 +144,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("MMM").pattern("MCM").pattern("MMM")
                 .unlockedBy("has_journal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemsRegistry.WORN_NOTEBOOK))
                 .save(consumer, prefix("curio_bag"));
+
+        shapedBuilder(SOUL_BRAZIER.get())
+                .define('G', Items.GOLD_INGOT)
+                .define('C', Items.SCULK_CATALYST)
+                .define('S', BlockRegistry.getBlock(LibBlockNames.SOURCESTONE_LARGE_BRICKS))
+                .pattern("G G").pattern("SCS").pattern("SSS")
+                .unlockedBy("has_journal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemsRegistry.WORN_NOTEBOOK))
+                .save(consumer, prefix("soul_brazier"));
+
     }
 
     public Item getRitualItem(ResourceLocation id) {

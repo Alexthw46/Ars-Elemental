@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 200,
     "g": 200,
-    "id": "ars_nouveau:constant",
     "r": 200
   },
   "flavour_text": "Summon a Skeletal Horse for a short time.",
@@ -17,9 +17,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 200,
       "g": 200,
-      "id": "ars_nouveau:constant",
       "r": 200
     },
     "name": "Undead Steed",

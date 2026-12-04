@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 26,
     "g": 255,
-    "id": "ars_nouveau:constant",
     "r": 255
   },
   "flavour_text": "Way worse than being shulked, wind feels sharp today.",
@@ -21,9 +21,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 26,
       "g": 255,
-      "id": "ars_nouveau:constant",
       "r": 255
     },
     "name": "Shulkium Leviosa",

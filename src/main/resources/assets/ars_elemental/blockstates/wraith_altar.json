@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "converted=false": {
+      "model": "minecraft:block/enchanting_table"
+    },
+    "converted=true": {
+      "model": "ars_elemental:block/wraith_altar"
+    }
+  }
+}

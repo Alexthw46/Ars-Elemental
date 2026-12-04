@@ -1,4 +1,4 @@
-// 1.21.1	2026-02-11T00:46:01.046651	Loot Tables
+// 1.21.1	2026-12-04T00:27:19.1546355	Loot Tables
 8d72781d2026f75daa4271a5e2af53917ea0dce1 data/ars_elemental/loot_table/blocks/advanced_prism.json
 053efc6445b75a97128c8101dec920f21b8af63f data/ars_elemental/loot_table/blocks/air_relay.json
 d0eef53978be7d8002f4a9460aeeabdf72b73994 data/ars_elemental/loot_table/blocks/air_turret.json
@@ -14,6 +14,7 @@ b2d34cc967cead4cd39b7e650198ae1354df0d99 data/ars_elemental/loot_table/blocks/ev
 048624e7bd7283792c2e333f947051becd461c7a data/ars_elemental/loot_table/blocks/mermaid_rock.json
 1c3db9375d02d4ccab331f90b5658d050a1e6253 data/ars_elemental/loot_table/blocks/potted_sparkflower.json
 ae5958f726a230268cdca4200c50eb425a99165b data/ars_elemental/loot_table/blocks/potted_yellow_archwood_sapling.json
+cd76b4db255cf429423bee6ccc5f73c51aa1159a data/ars_elemental/loot_table/blocks/soul_brazier.json
 2e6973e879b643e373bee9a459cec3766a414006 data/ars_elemental/loot_table/blocks/source_vines.json
 6a34ea18010eb7d59a53935cc362697591d98b9b data/ars_elemental/loot_table/blocks/source_vines_plant.json
 d968a73efd75bc82cc737724f3af395f23c4ddaf data/ars_elemental/loot_table/blocks/sparkflower.json
@@ -24,6 +25,7 @@ ab34e3f7b14fa7400517e05d4a49949383ca7d49 data/ars_elemental/loot_table/blocks/sp
 d5dcf5eee871688e4660bd40230ef6e09c45d492 data/ars_elemental/loot_table/blocks/water_relay.json
 e7cc0da3c9e1509c16c671543ac4a6f75313663d data/ars_elemental/loot_table/blocks/water_turret.json
 f354f1856b961f5bd550e2986063b2415fc17aa1 data/ars_elemental/loot_table/blocks/water_upstream.json
+2e6e82cd8b3a2ff430dc977918f92702ed895fc6 data/ars_elemental/loot_table/blocks/wraith_altar.json
 5168330cfe9316eba74611b3d86f7b1169586c4b data/ars_elemental/loot_table/blocks/yellow_archwood.json
 e737b22c2928b695f3d915ff01e9e28cfc844f1b data/ars_elemental/loot_table/blocks/yellow_archwood_leaves.json
 0ec42efddfdcab5e2e8a3bae524154aefaabbe39 data/ars_elemental/loot_table/blocks/yellow_archwood_log.json

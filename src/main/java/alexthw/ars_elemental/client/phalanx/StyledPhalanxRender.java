@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -48,6 +49,12 @@ public class StyledPhalanxRender extends GeoEntityRenderer<EntityProjectileSpell
         if (modelProp.selectedResource.supportsColor()) {
             colour = modelProp.subPropMap.getParticleColor().getColor();
         }
+        if (modelProp.selectedResource.supportsTransparency()) {
+            var transparencyProperty = modelProp.subPropMap.get(ParticlePropertyRegistry.TRANSPARENCY_PROPERTY.get());
+            if (transparencyProperty != null) {
+                colour = FastColor.ARGB32.color(transparencyProperty.getTransparency(), colour);
+            }
+        }
 
         super.actuallyRender(poseStack, animatable, model, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
         poseStack.popPose();
@@ -55,6 +62,12 @@ public class StyledPhalanxRender extends GeoEntityRenderer<EntityProjectileSpell
 
     @Override
     public @Nullable RenderType getRenderType(EntityProjectileSpell animatable, ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
+        if (modelProp.selectedResource.supportsTransparency()) {
+            var alpha = modelProp.subPropMap.get(ParticlePropertyRegistry.TRANSPARENCY_PROPERTY.get());
+            if (alpha != null && alpha.getTransparency() < 255) {
+                return RenderType.entityTranslucentCull(texture);
+            }
+        }
         return RenderType.entityCutout(texture);
     }
 

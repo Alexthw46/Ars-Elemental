@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-19T15:08:41.6281257	Recipes
+// 1.21.1	2026-12-03T23:58:07.5271649	Recipes
 32525ad53faf41a82f22d6159ad8475fc610064a data/ars_elemental/advancement/recipes/building_blocks/stripped_yellow_archwood.json
 24acf37e7c18f079c22d994befd3f523ceec3de7 data/ars_elemental/advancement/recipes/misc/alt_blossom.json
 3e9af32118c69a47c9fdd8a4a89c805233ec7988 data/ars_elemental/advancement/recipes/misc/curio_bag.json
@@ -12,6 +12,7 @@ a8072546e42b76080f91020d252dfa999fd707c4 data/ars_elemental/advancement/recipes/
 4f027eaca7a66e86eabb05b792af6d53c5b931f7 data/ars_elemental/advancement/recipes/misc/ritual_repulsion.json
 f582d41cab062c7beefb13bf7487e724178d2308 data/ars_elemental/advancement/recipes/misc/ritual_squirrels.json
 a51455469a2b6d14770b3c113c979bc9b652c7c7 data/ars_elemental/advancement/recipes/misc/ritual_tesla_coil.json
+64e7e74a93b839142873cf69d14130a6fe1a36fa data/ars_elemental/advancement/recipes/misc/soul_brazier.json
 ba56fdc991594cd805762740dcd951a8f46269ff data/ars_elemental/advancement/recipes/misc/sparkflower_to_glowstone.json
 7d3c82afaa12db027798349c4281b12cc0ee110f data/ars_elemental/advancement/recipes/misc/spore_blossom_up.json
 fb4cc1d1de856806af7b13956b3c91396547f65b data/ars_elemental/advancement/recipes/misc/yellow_archwood.json
@@ -29,6 +30,7 @@ a009f7cc7ffef586af1cef40dbbbba0c5b81f1df data/ars_elemental/recipe/ritual_attrac
 0a6e2c0406a81afb1824ae745f488e9d983f0d74 data/ars_elemental/recipe/ritual_repulsion.json
 6cc5cf495d2918e8d77268dd285b2a3f06a04de7 data/ars_elemental/recipe/ritual_squirrels.json
 3bbeea068e4733418b6f7fb2d7963271eba15bdd data/ars_elemental/recipe/ritual_tesla_coil.json
+5e9922651f5cf6ee5bf2c2d3a50c4fe398a9f993 data/ars_elemental/recipe/soul_brazier.json
 55ff1e234a476668dd827321ff9ad0cc105dd6b3 data/ars_elemental/recipe/sparkflower_to_glowstone.json
 27d540e2bc4e19289a0cb44a2aa2c54eb3a2ade7 data/ars_elemental/recipe/spore_blossom_up.json
 0caacc165195b3477e6d602452119698c320218f data/ars_elemental/recipe/stripped_yellow_archwood.json

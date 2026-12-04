@@ -182,34 +182,45 @@ public class EntityGeyser extends Entity {
     }
 
     protected void spawnParticles() {
+        if (!this.level().isClientSide) return;
 
         float length = this.entityData.get(HEIGHT);
         float radius = this.entityData.get(AOE);
+        if (length <= 0f || radius <= 0f) return;
         if (dir == null || right == null || forward == null) recalcVecs();
 
-        int particleCount = (int) (length * radius * 10);
+        double baseX = this.getX();
+        double baseY = this.getY();
+        double baseZ = this.getZ();
+
+        // Scale gently and cap total core iterations for large geysers
+        int particleCount = Math.clamp((int) (length * Math.sqrt(radius) * 14), 12, 350);
+        var glowData = GlowParticleData.createData(color, 0.5f, 0.75f, 15);
+
+        // Keep roughly 30% of core particles near center, 70% in outer 55% of radius
+        double innerCutoff = radius > 3.0f ? 0.45 : 0.0;
 
         for (int i = 0; i < particleCount; i++) {
-
-            // distance along geyser axis
             double dist = this.random.nextDouble() * length;
 
-            // circular distribution
-            double r = radius * Math.sqrt(this.random.nextDouble());
-            double theta = this.random.nextDouble() * Math.PI * 2;
+            double u = this.random.nextDouble();
+            double normR = innerCutoff + (1.0 - innerCutoff) * Math.sqrt(u);
+            double r = radius * normR;
 
-            Vec3 radial =
-                    right.scale(Math.cos(theta) * r)
-                            .add(forward.scale(Math.sin(theta) * r));
+            double theta = this.random.nextDouble() * Math.PI * 2.0;
+            double cos = Math.cos(theta);
+            double sin = Math.sin(theta);
 
-            Vec3 offset = dir.scale(dist).add(radial);
+            double offX = dir.x * dist + (right.x * cos + forward.x * sin) * r;
+            double offY = dir.y * dist + (right.y * cos + forward.y * sin) * r;
+            double offZ = dir.z * dist + (right.z * cos + forward.z * sin) * r;
 
             // === CORE WATER BODY ===
             this.level().addParticle(
-                    GlowParticleData.createData(color, 0.5f, 0.75f, 15),
-                    this.getX() + offset.x,
-                    this.getY() + offset.y,
-                    this.getZ() + offset.z,
+                    glowData,
+                    baseX + offX,
+                    baseY + offY,
+                    baseZ + offZ,
                     dir.x * 0.1,
                     dir.y * 0.1,
                     dir.z * 0.1
@@ -217,17 +228,15 @@ public class EntityGeyser extends Entity {
 
             // === EDGE SPLASH WALL ===
             if (this.random.nextFloat() < 0.2f) {
-
-                Vec3 edge =
-                        dir.scale(dist)
-                                .add(right.scale(Math.cos(theta) * radius))
-                                .add(forward.scale(Math.sin(theta) * radius));
+                double edgeX = dir.x * dist + (right.x * cos + forward.x * sin) * radius;
+                double edgeY = dir.y * dist + (right.y * cos + forward.y * sin) * radius;
+                double edgeZ = dir.z * dist + (right.z * cos + forward.z * sin) * radius;
 
                 this.level().addParticle(
                         ParticleTypes.SPLASH,
-                        this.getX() + edge.x,
-                        this.getY() + edge.y,
-                        this.getZ() + edge.z,
+                        baseX + edgeX,
+                        baseY + edgeY,
+                        baseZ + edgeZ,
                         dir.x * 0.05,
                         dir.y * 0.05,
                         dir.z * 0.05
@@ -236,29 +245,30 @@ public class EntityGeyser extends Entity {
         }
 
         // === SURFACE FOAM ===
-        Vec3 end = dir.scale(length);
+        double endX = baseX + dir.x * length;
+        double endY = baseY + dir.y * length;
+        double endZ = baseZ + dir.z * length;
 
-        for (int i = 0; i < radius * 5; i++) {
-
+        int foamCount = Math.min(40, (int) (radius * 5));
+        for (int i = 0; i < foamCount; i++) {
             double r = radius * Math.sqrt(this.random.nextDouble());
-            double theta = this.random.nextDouble() * Math.PI * 2;
+            double theta = this.random.nextDouble() * Math.PI * 2.0;
+            double cos = Math.cos(theta);
+            double sin = Math.sin(theta);
 
-            Vec3 radial =
-                    right.scale(Math.cos(theta) * r)
-                            .add(forward.scale(Math.sin(theta) * r));
-
-            Vec3 pos = end.add(radial);
+            double posX = endX + (right.x * cos + forward.x * sin) * r;
+            double posY = endY + (right.y * cos + forward.y * sin) * r;
+            double posZ = endZ + (right.z * cos + forward.z * sin) * r;
 
             this.level().addParticle(
                     ParticleTypes.CLOUD,
-                    this.getX() + pos.x,
-                    this.getY() + pos.y,
-                    this.getZ() + pos.z,
+                    posX,
+                    posY,
+                    posZ,
                     0, 0, 0
             );
         }
     }
-
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {

@@ -1,0 +1,29 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "sauce:anima_essence"
+    },
+    {
+      "tag": "sauce:anima_essence"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:lantern"
+    }
+  ],
+  "reagent": {
+    "item": "ars_elemental:wraith_shards"
+  },
+  "result": {
+    "count": 1,
+    "id": "ars_elemental:wraith_charm"
+  },
+  "sourceCost": 0
+}

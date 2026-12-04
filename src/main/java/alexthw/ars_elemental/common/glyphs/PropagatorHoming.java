@@ -6,6 +6,7 @@ import com.hollingsworth.arsnouveau.common.entity.EntityHomingProjectileSpell;
 import com.hollingsworth.arsnouveau.common.spell.augment.*;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectReset;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -13,7 +14,12 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Predicate;
 
 import static alexthw.ars_elemental.common.glyphs.MethodHomingProjectile.getProjectileSpeed;
 
@@ -56,7 +62,9 @@ public class PropagatorHoming extends ElementalAbstractEffect implements IPropag
         // Set the position and shoot the projectiles in the correct direction
         for (EntityHomingProjectileSpell proj : projectiles) {
             proj.setPos(pos.add(0, 1, 0));
-            proj.setIgnored(MethodHomingProjectile.basicIgnores(shooter, stats, resolver.spellContext, resolver));
+            List<Predicate<LivingEntity>> ignore = MethodHomingProjectile.basicIgnores(shooter, stats, resolver.spellContext, resolver);
+            ignore.add(entity -> stats.isSensitive() ? entity instanceof Player p && (p.isSpectator() || p.isCreative()) : entity instanceof Player);
+            proj.setIgnored(ignore);
             if (stats.hasBuff(AugmentDampen.INSTANCE)) proj.setGravity(true);
             if (stats.hasBuff(AugmentExtract.INSTANCE) || (shooter instanceof FakePlayer)) {
                 proj.shoot(direction.x, direction.y, direction.z, velocity, 0.8F);

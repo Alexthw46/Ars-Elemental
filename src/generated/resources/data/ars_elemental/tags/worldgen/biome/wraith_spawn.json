@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:soul_sand_valley",
+    {
+      "id": "ars_elemental:vexing_caves",
+      "required": false
+    }
+  ]
+}

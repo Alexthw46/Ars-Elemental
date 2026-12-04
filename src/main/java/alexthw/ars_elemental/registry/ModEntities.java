@@ -3,9 +3,11 @@ package alexthw.ars_elemental.registry;
 import alexthw.ars_elemental.common.entity.FirenandoEntity;
 import alexthw.ars_elemental.common.entity.FlashjackEntity;
 import alexthw.ars_elemental.common.entity.MermaidEntity;
+import alexthw.ars_elemental.common.entity.WraithEntity;
 import alexthw.ars_elemental.common.entity.familiars.FirenandoFamiliar;
 import alexthw.ars_elemental.common.entity.familiars.FlashjackFamiliar;
 import alexthw.ars_elemental.common.entity.familiars.MermaidFamiliar;
+import alexthw.ars_elemental.common.entity.familiars.WraithFamiliar;
 import alexthw.ars_elemental.common.entity.mages.AirMage;
 import alexthw.ars_elemental.common.entity.mages.EarthMage;
 import alexthw.ars_elemental.common.entity.mages.EntityMageBase;
@@ -53,6 +55,9 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<FlashjackEntity>> FLASHJACK_ENTITY;
     public static final DeferredHolder<EntityType<?>, EntityType<FlashjackFamiliar>> FLASHJACK_FAMILIAR;
 
+    public static final DeferredHolder<EntityType<?>, EntityType<WraithEntity>> WRAITH_ENTITY;
+    public static final DeferredHolder<EntityType<?>, EntityType<WraithFamiliar>> WRAITH_FAMILIAR;
+
     public static final DeferredHolder<EntityType<?>, EntityType<WealdWalker>> FLASHING_WEALD_WALKER;
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityMageBase>> FIRE_MAGE;
@@ -85,6 +90,7 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<EntityMistCloud>> MIST_CLOUD;
 
     static {
+
         SIREN_ENTITY = registerEntity("siren_entity", 0.4F, 1.0F, MermaidEntity::new, MobCategory.WATER_CREATURE);
         SIREN_FAMILIAR = registerEntity("siren_familiar", 0.4F, 1.0F, MermaidFamiliar::new, MobCategory.WATER_CREATURE);
 
@@ -94,6 +100,8 @@ public class ModEntities {
         FLASHJACK_ENTITY = registerEntity("flashjack_entity", 0.6F, 1.1F, FlashjackEntity::new, MobCategory.CREATURE);
         FLASHJACK_FAMILIAR = registerEntity("flashjack_familiar", 0.6F, 0.9F, FlashjackFamiliar::new, MobCategory.CREATURE);
 
+        WRAITH_ENTITY = registerEntity("wraith_entity", 0.6F, 1.1F, WraithEntity::new, MobCategory.MONSTER);
+        WRAITH_FAMILIAR = registerEntity("wraith_familiar", 0.6F, 1.1F, WraithFamiliar::new, MobCategory.CREATURE);
 
         FIRE_MAGE = registerEntity("fire_mage", 0.7F, 1.9F, FireMage::new, MobCategory.MONSTER);
         WATER_MAGE = registerEntity("water_mage", 0.7F, 1.9F, WaterMage::new, MobCategory.MONSTER);
@@ -167,7 +175,8 @@ public class ModEntities {
 
         event.register(FLASHING_WEALD_WALKER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, com.hollingsworth.arsnouveau.setup.registry.ModEntities::genericGroundSpawn, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(SIREN_ENTITY.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (p_186238_, p_186239_, p_186240_, p_186241_, p_186242_) -> MermaidEntity.checkSurfaceWaterAnimalSpawnRules(p_186239_, p_186241_), RegisterSpawnPlacementsEvent.Operation.OR);
-        event.register(FLASHJACK_ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, FlashjackEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(FLASHJACK_ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, FlashjackEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(WRAITH_ENTITY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WraithEntity::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(FIRE_MAGE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntities::surfaceSpawn, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(AIR_MAGE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntities::surfaceSpawn, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(WATER_MAGE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntities::surfaceSpawn, RegisterSpawnPlacementsEvent.Operation.AND);

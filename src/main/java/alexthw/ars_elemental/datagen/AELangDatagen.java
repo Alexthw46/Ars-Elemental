@@ -63,11 +63,13 @@ public class AELangDatagen extends LanguageProvider {
         add("item.ars_elemental.earth_caster_tome", "Caster Tome of Earth");
         add("item.ars_elemental.anima_caster_tome", "Caster Tome of Anima");
         add("item.ars_elemental.manipulation_caster_tome", "Caster Tome of Manipulation");
+        add("item.ars_elemental.wraith_shards", "Wraith Token");
         add("item.ars_elemental.flashjack_shards", "Flashjack Token");
         add("item.ars_elemental.siren_shards", "Siren Token");
         add("item.ars_elemental.siren_charm", "Siren Charm");
         add("item.ars_elemental.firenando_charm", "Flarecannon Charm");
         add("item.ars_elemental.flashjack_charm", "Flashjack Charm");
+        add("item.ars_elemental.wraith_charm", "Wraith Charm");
         add("item.ars_elemental.curio_bag", "Trinkets Pouch");
         add("item.ars_elemental.caster_bag", "Spellcaster Bag");
         add("item.ars_elemental.debug", "Focus of Debug");
@@ -87,6 +89,8 @@ public class AELangDatagen extends LanguageProvider {
         add("block.ars_elemental.air_upstream", "Slipstream Current Elevator");
         add("block.ars_elemental.everfull_urn", "Urn of Endless Waters");
         add("block.ars_elemental.mermaid_rock", "Siren Shrine");
+        add("block.ars_elemental.soul_brazier", "Soul Brazier");
+        add("block.ars_elemental.wraith_altar", "Wraith Altar");
         add("block.ars_elemental.spell_mirror", "Spell Mirror");
         add("block.ars_elemental.advanced_prism", "Advanced Spell Prism");
         add("block.ars_elemental.yellow_archwood", "Flashing Archwood Wood");
@@ -127,6 +131,8 @@ public class AELangDatagen extends LanguageProvider {
         add("entity.ars_elemental.flashjack_entity", "Flashjack");
         add("entity.ars_elemental.flashjack_familiar", "Flashjack Familiar");
         add("entity.ars_nouveau.flashjack_familiar", "Flashjack Familiar");
+        add("entity.ars_elemental.wraith_entity", "Wraith");
+        add("entity.ars_elemental.wraith_familiar", "Wraith Familiar");
         add("entity.ars_elemental.fire_mage", "Rogue Fire Mage");
         add("entity.ars_elemental.water_mage", "Rogue Water Mage");
         add("entity.ars_elemental.air_mage", "Rogue Air Mage");
@@ -197,12 +203,15 @@ public class AELangDatagen extends LanguageProvider {
         add("ars_nouveau.page.water_upstream", "This block generates an upstream current that will make surrounding entities in water float upwards as if inside a bubble column, even if they are not in source blocks. Sneaking will allow to descend.");
         add("ars_nouveau.page.magma_upstream", "This block generates an upstream current that will make surrounding entities in lava float upwards and gain a short Fire Resistance effect. Sneaking will allow to descend");
         add("ars_nouveau.page.air_upstream", "This block generates an upstream current that will make surrounding entities levitate. Sneaking will give Slowfall and allow to descend. Consumes Source when at least an entity is affected.");
-        add("ars_nouveau.page.everfull_urn", "This magic urn converts Source into water. Link a cauldron or an Apothecary to the urn using a dominion wand and it will be refilled for a cheap amount of source.");
+        add("ars_elemental.page.everfull_urn", "This magic urn converts Source into water. Link a cauldron or an Apothecary to the urn using a dominion wand and it will be refilled for a cheap amount of source.");
+        add("ars_elemental.page.soul_brazier", "This block can syphon nearby experience and condense it into gems for a cheap amount of source. When powered by redstone it will also absorb experience from nearby players. An item scroll can used to restrict the tier of gem that will be generated.");
         add("ars_elemental.page1.firenando_charm", "The Flarecannon can be used as a wandering sentry, like the weald walkers. It will shoot flare homing projectiles at enemies and patrol around the area assigned using the dominion wand. Soul Sand and Magma blocks can be used to change appearance. If defeated, it can be reactivated with blaze powder or magma cream. Friends call it Firenando.");
         add("ars_elemental.page1.siren_charm", "Sirens are usually found near coral formations, jumping out of the water or following boats. You can befriend a wild mermaid by giving them a sea pickle, they will jump and leave behind few tokens. The siren charm can be used to summon a Siren and if used on Prismarine it will transform in a Siren Shrine. Tamed sirens can change colors if you give them kelp or corals.");
         add("ars_elemental.page2.siren_charm", "The Shrine will slowly generate fishing loot items over time, asking for source after each cycle. The number of items and chance of getting a treasure will increase if many different water animals and plants are near the Shrine. You should build an aquarium or pond around the Shrine, to let your sirens have fun. [Note: it will take some time to update the score].");
         add("ars_elemental.page1.flashjack_charm", "Flashjacks are usually found in archwood forests, hiding among the trees, or in high mountainous peaks. You can befriend a wild flashjack by giving them a flashpine. Their job is tied to base defense, but in a different way than Flarecannons and Weald Walkers, acting as a scout in its home area.");
         add("ars_elemental.page2.flashjack_charm", "You can link the bird to a set of adjustable or elemental turrets and it will be able to hijack them to aim and shoot at its target, it will also highlight its target and warn nearby weald walkers. Mob types can be excluded by its targeting using the dominion wand.");
+        add("ars_elemental.page1.wraith_charm", "Wraiths can be found in Soul Sand Valleys and are usually hostile to players, attacking with homing skulls. Their token can be obtained by dispelling one at low health. Alongside their natural experience-green, a dye can be used to change to red, blue or purple color.");
+        add("ars_elemental.page2.wraith_charm", "Using their Charm on an Enchanting table will change it into a Disenchanting Altar, adding more wraiths will speed up disenchant cycles. Each disenchant attempt requires source and greater experience gems in a nearby chest, plus a book if successful, and will leave a Soul Fracture on the item. The amount of fractures and missing durability increase the chance to fail the extraction and causing damage to the item, destroying it or adding a curse to the resulting book.");
         add("ars_elemental.page1.advanced_prism", "Upgrade of the Spell Prism that can be adjusted to aim to a specific block. This prism also allows to equip a lens that modifies the redirected projectile, but can't be pushed by pistons. Use the dominion wand to aim the prism to a block, shift-click to remove the lens. Specific lens may require source whenever a projectile is redirected to extend the spell, their limits can be configured.");
         add("ars_elemental.page2.advanced_prism", "A Prism Lens can be applied to this advanced prisms to customize how the prism redirects projectiles. Arc and Homing lenses change the projectile to be an arc or homing projectile. Acceleration and Deceleration lenses allow to adjust the speed.");
         add("ars_elemental.page3.advanced_prism", "Piercing and Chaining lenses require source to work. Chaining lens can be inscribed on a table and will append its glyphs on the projectile redirected, if valid. Cost scales linearly with the new spell created. Piercing lens will allow to increase the projectile piercing for a fixed cost.");
@@ -283,9 +292,15 @@ public class AELangDatagen extends LanguageProvider {
         add("ars_elemental.tablet_of", "Tablet of %s");
         add("tooltip.flashjack_shards", "Obtained by giving a flashpine to a flashjack.");
         add("tooltip.siren_shards", "Obtained by giving a sea pickle to a siren.");
+        add("tooltip.wraith_shards", "Obtained by dispelling a wild Wraith at low health.");
         add("tooltip.ars_elemental.lens", "Can be applied on Advanced Spell Prisms.");
         add("tooltip.ars_elemental.prism_lens", "Using a %s");
         add("tooltip.ars_nouveau.blessed", "Protection of the 4 elements");
+        add("tooltip.ars_elemental.fractures", "%s Soul Fractures");
+
+        add("tooltip.ars_elemental.collected_essence", "Collected Essence : %s");
+        add("tooltip.ars_elemental.syphon", "Experience Syphoon %s");
+        add("tooltip.ars_elemental.soul_extraction", "Soul Extraction Odds: %.0f%%");
         add("ars_elemental.focus.shift_info", "Hold %s for more focus info");
         add("tooltip.ars_elemental.focus_element", "Focus attuned to a specific element, empowers some glyphs with new effects.");
         add("tooltip.ars_elemental.focus_boost", "Amplifies and discount glyphs of the %s school.");
@@ -507,6 +522,7 @@ public class AELangDatagen extends LanguageProvider {
         // Spawn Eggs
         add("item.ars_elemental.spawn_egg_siren", "Siren Spawn Egg");
         add("item.ars_elemental.spawn_egg_flashjack", "Flashjack Spawn Egg");
+        add("item.ars_elemental.spawn_egg_wraith", "Wraith Spawn Egg");
 
     }
 

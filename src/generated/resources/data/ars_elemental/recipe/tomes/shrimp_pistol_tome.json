@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 250,
     "g": 50,
-    "id": "ars_nouveau:constant",
     "r": 50
   },
   "flavour_text": "Trap the enemy in a bubble that detonates shortly after from cavitation.",
@@ -18,9 +18,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 250,
       "g": 50,
-      "id": "ars_nouveau:constant",
       "r": 50
     },
     "name": "Shrimp Pistol",

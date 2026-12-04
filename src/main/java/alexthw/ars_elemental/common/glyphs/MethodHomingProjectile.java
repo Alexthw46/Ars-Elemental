@@ -75,11 +75,10 @@ public class MethodHomingProjectile extends ElementalAbstractForm {
 
     public static List<Predicate<LivingEntity>> basicIgnores(LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {
         List<Predicate<LivingEntity>> ignore = new ArrayList<>();
-        ignore.add(entity -> spellStats.isSensitive() ? entity instanceof Player p && (p.isSpectator() || p.isCreative()) : entity instanceof Player);
         ignore.add((entity -> !entity.isAlive() || entity == shooter));
         ignore.add(entity -> entity instanceof FamiliarEntity || entity instanceof FlashjackEntity);
         ignore.add(entity -> entity.hasEffect(MobEffects.INVISIBILITY));
-        if (shooter.getTeam() != null) ignore.add(shooter::isAlliedTo);
+        ignore.add(shooter::isAlliedTo);
         ignore.add(entity -> shooter instanceof Player p && p.level() instanceof ServerLevel serverLevel && AlliesSavedData.isAlly(serverLevel, p.getUUID(), entity));
         Set<IFilter> filters = GlyphEffectUtil.getFilters(spellContext.getSpell().unsafeList(), 0);
         if (!filters.isEmpty()) {
@@ -139,6 +138,7 @@ public class MethodHomingProjectile extends ElementalAbstractForm {
     public CastResolveType onCast(ItemStack stack, LivingEntity shooter, Level world, SpellStats spellStats, SpellContext context, SpellResolver resolver) {
 
         List<Predicate<LivingEntity>> ignore = basicIgnores(shooter, spellStats, resolver.spellContext, resolver);
+        ignore.add(entity -> spellStats.isSensitive() ? entity instanceof Player p && (p.isSpectator() || p.isCreative()) : entity instanceof Player);
 
         if (shooter instanceof Player) {
             ignore.add(entity -> entity instanceof ISummon summon && shooter.getUUID().equals(summon.getOwnerUUID()));

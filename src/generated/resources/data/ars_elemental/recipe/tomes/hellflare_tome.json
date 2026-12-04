@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 15,
     "g": 15,
-    "id": "ars_nouveau:constant",
     "r": 250
   },
   "flavour_text": "These wicked flames cook so well that even armor becomes weaker to magic.",
@@ -17,9 +17,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 15,
       "g": 15,
-      "id": "ars_nouveau:constant",
       "r": 250
     },
     "name": "Magiflare",

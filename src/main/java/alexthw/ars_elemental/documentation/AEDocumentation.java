@@ -50,6 +50,8 @@ public class AEDocumentation {
         addPage(new AEDocEntryBuilder(GETTING_STARTED, "spell_schools").withIcon(ModItems.DEBUG_ICON.get()).withTextPage("ars_elemental.page.schools").withPage(TextEntry.create(Component.translatable("ars_elemental.page.anima"), Component.translatable("ars_nouveau.school.necromancy"), ModItems.ANIMA_ESSENCE.get())));
 
         addBasicItem(ModItems.WATER_URN.get(), DocumentationRegistry.CRAFTING);
+        addBasicItem(ModItems.SOUL_BRAZIER.get(), DocumentationRegistry.CRAFTING);
+
         addPage(new AEDocEntryBuilder(CRAFTING, ModItems.AIR_UPSTREAM_BLOCK.get()).withName("ars_elemental.title.upstream_blocks").withIntroPage("upstream_blocks").withCraftingPages().withCraftingPages(
                 ModItems.WATER_UPSTREAM_BLOCK.get(),
                 ModItems.LAVA_UPSTREAM_BLOCK.get()
@@ -128,6 +130,8 @@ public class AEDocumentation {
         var firenandoCharm = addPage(new AEDocEntryBuilder(DocumentationRegistry.CRAFTING, ModItems.FIRENANDO_CHARM.get()).withIntroPage().withPage(EntityEntry.create(ModEntities.FIRENANDO_ENTITY.get())).withCraftingPages());
 
         var flashjackCharm = addPage(new AEDocEntryBuilder(DocumentationRegistry.CRAFTING, ModItems.FLASHJACK_CHARM.get()).withIntroPage().withPage(EntityEntry.create(ModEntities.FLASHJACK_ENTITY.get())).withTextPage("ars_elemental.page2.flashjack_charm").withCraftingPages());
+
+        var wraithCharm = addPage(new AEDocEntryBuilder(DocumentationRegistry.CRAFTING, ModItems.WRAITH_CHARM.get()).withIntroPage().withPage(EntityEntry.create(ModEntities.WRAITH_ENTITY.get())).withTextPage("ars_elemental.page2.wraith_charm").withCraftingPages());
 
         addPage(new AEDocEntryBuilder(ARMOR, ModItems.MARK_OF_MASTERY.get()).withIntroPage().withCraftingPages().withSortNum(5));
         addArmorSet(ModItems.FIRE_ARMOR, ModItems.FIRE_ARMOR_L, ModItems.FIRE_ARMOR_H);

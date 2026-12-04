@@ -12,6 +12,8 @@ import alexthw.ars_elemental.client.particle.SparkParticle;
 import alexthw.ars_elemental.client.particle.VenomParticle;
 import alexthw.ars_elemental.client.phalanx.StyledPhalanxRender;
 import alexthw.ars_elemental.client.summons.DireWolfRenderer;
+import alexthw.ars_elemental.client.wraith.WraithFamiliarRenderer;
+import alexthw.ars_elemental.client.wraith.WraithRenderer;
 import alexthw.ars_elemental.common.CasterHolderContainer;
 import alexthw.ars_elemental.common.CurioHolderContainer;
 import alexthw.ars_elemental.common.blocks.relays.AirWarperRelayTile;
@@ -124,7 +126,6 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void bindRenderers(final EntityRenderersEvent.RegisterRenderers event) {
-        //ModelProperty.resources.add(new ModelProperty.Model(ArsElemental.prefix("carian"), DocAssets.STYLE_ICON_SPHERE, true));
 
         event.registerBlockEntityRenderer(ModTiles.ADVANCED_COLLECTOR_RELAY.get(), (t) -> new GenericTileRenderer<>(t, "source_collector") {
             static final ResourceLocation FIRE = prefix("textures/block/fire_relay.png");
@@ -160,6 +161,9 @@ public class ClientEvents {
         });
 
         event.registerBlockEntityRenderer(ModTiles.ADVANCED_PRISM.get(), PrismRenderer::new);
+
+        event.registerBlockEntityRenderer(ModTiles.WRAITH_LECTERN_TILE.get(), WraithDisenchanterRenderer::new);
+
         event.registerEntityRenderer(ModEntities.SIREN_ENTITY.get(), MermaidRenderer::new);
         event.registerEntityRenderer(ModEntities.SIREN_FAMILIAR.get(), MermaidRenderer::new);
 
@@ -168,6 +172,9 @@ public class ClientEvents {
 
         event.registerEntityRenderer(ModEntities.FLASHJACK_ENTITY.get(), FlashJackRenderer::new);
         event.registerEntityRenderer(ModEntities.FLASHJACK_FAMILIAR.get(), FlashJackFamiliarRenderer::new);
+
+        event.registerEntityRenderer(ModEntities.WRAITH_ENTITY.get(), WraithRenderer::new);
+        event.registerEntityRenderer(ModEntities.WRAITH_FAMILIAR.get(), WraithFamiliarRenderer::new);
 
         event.registerEntityRenderer(ModEntities.SKELEHORSE_SUMMON.get(), manager -> new UndeadHorseRenderer(manager, ModelLayers.SKELETON_HORSE) {
             @Override

@@ -136,6 +136,15 @@ public class AEApparatusProvider extends ApparatusRecipeProvider {
         );
 
         recipes.add(builder()
+                .withResult(ModItems.WRAITH_CHARM.get())
+                .withReagent(ModItems.WRAITH_SHARDS.get())
+                .withPedestalItem(2, SauceTags.ANIMA_ESSENCE)
+                .withPedestalItem(2, Items.GOLD_INGOT)
+                .withPedestalItem(Items.LANTERN)
+                .build()
+        );
+
+        recipes.add(builder()
                 .withResult(ModItems.SPELL_HORN.get())
                 .withReagent(ItemsRegistry.WILDEN_HORN)
                 .withPedestalItem(ItemsRegistry.AIR_ESSENCE)

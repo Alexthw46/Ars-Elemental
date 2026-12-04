@@ -8,19 +8,7 @@ import com.hollingsworth.arsnouveau.client.renderer.entity.StyledProjectileModel
 import com.hollingsworth.arsnouveau.common.entity.EntityProjectileSpell;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class CPStyledProjectileModel extends StyledProjectileModel {
-
-    public static final Map<ModelProperty.Model, ResourceLocation> ModelToAnim = new HashMap<>();
-
-    @Override
-    public ResourceLocation getAnimationResource(EntityProjectileSpell animatable) {
-        ModelProperty.Model resource = getModelProp(animatable).selectedResource;
-        var animation = ModelToAnim.getOrDefault(resource, null);
-        return animation != null ? animation : ANIMATIONS;
-    }
 
     public ModelProperty getModelProp(EntityProjectileSpell projectileSpell) {
         ProjectileTimeline timeline = projectileSpell.resolver().spell.particleTimeline().get(ArsNouveauRegistry.PHALANX_TIMELINE.get());

@@ -1,0 +1,103 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "idle": {
+      "loop": true,
+      "animation_length": 8,
+      "bones": {
+        "bone": {
+          "position": {
+            "vector": [
+              "-0.5*(math.sin(query.anim_time * 180) + math.cos(query.anim_time * 180)) ",
+              "math.sin(query.anim_time * 45) * 1.125",
+              "math.sin(query.anim_time * 90) * 0.5"
+            ]
+          }
+        },
+        "arm": {
+          "rotation": {
+            "vector": [
+              "-math.sin(query.anim_time * 90) * 10",
+              0,
+              0
+            ]
+          }
+        },
+        "lantern": {
+          "rotation": {
+            "vector": [
+              0,
+              0,
+              "math.sin(query.anim_time * 90) * 10"
+            ]
+          }
+        },
+        "coat": {
+          "rotation": {
+            "vector": [
+              "-math.cos(query.anim_time * 90) * 3",
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "ring": {
+      "animation_length": 3,
+      "bones": {
+        "arm": {
+          "relative_to": {
+            "rotation": "entity"
+          },
+          "rotation": {
+            "0.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            },
+            "0.5": {
+              "vector": [
+                -15,
+                0,
+                0
+              ]
+            },
+            "1.25": {
+              "vector": [
+                -15,
+                0,
+                "30 * Math.sin(query.anim_time * 180)"
+              ],
+              "easing": "linear"
+            },
+            "2.0": {
+              "vector": [
+                -15,
+                0,
+                "30 * Math.sin(query.anim_time * 180)"
+              ],
+              "easing": "linear"
+            },
+            "2.75": {
+              "vector": [
+                -15,
+                0,
+                0
+              ]
+            },
+            "3.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

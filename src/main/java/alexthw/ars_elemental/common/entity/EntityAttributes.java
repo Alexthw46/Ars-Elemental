@@ -37,6 +37,8 @@ public class EntityAttributes {
         event.put(ModEntities.FLASHJACK_ENTITY.get(), FlashjackEntity.createAttributes().build());
         event.put(ModEntities.FLASHJACK_FAMILIAR.get(), FamiliarEntity.attributes().build());
 
+        event.put(ModEntities.WRAITH_ENTITY.get(), WraithEntity.createAttributes().build());
+        event.put(ModEntities.WRAITH_FAMILIAR.get(), FamiliarEntity.attributes().build());
 
         event.put(ModEntities.FLASHING_WEALD_WALKER.get(), WealdWalker.attributes().build());
         event.put(ModEntities.SKELEHORSE_SUMMON.get(), AbstractHorse.createBaseHorseAttributes().build());

@@ -1,4 +1,4 @@
-// 1.21.1	2026-02-12T11:22:08.3980789	Ars Elemental Apparatus
+// 1.21.1	2026-12-03T23:58:07.5231175	Ars Elemental Apparatus
 59dd089a3501f291dd053dd81461a723b577d33e data/ars_elemental/recipe/air_bangle.json
 805a484f9698715df73c2ea2d924e3ebf8807ee8 data/ars_elemental/recipe/air_boots.json
 055ee2eaf11ac7c915f4088cdfeb4577c89c5fb5 data/ars_elemental/recipe/air_boots_heavy.json
@@ -82,3 +82,4 @@ c9eb8db4450b6a90d8d557830d20d0d8b02db741 data/ars_elemental/recipe/thread_summon
 6ea5af5a85981bb52eb5ba09478eaaf00e9bafa3 data/ars_elemental/recipe/water_focus.json
 e8d51c8fcf6bd28b90cd1b8a7bdd9cbe6b393556 data/ars_elemental/recipe/water_relay.json
 4dd3c4f5a099cdef16024db6e8e19dfb419b0d3b data/ars_elemental/recipe/water_upstream.json
+7cbaeb9004c8bc5bdb6ea7cb10fde48037e35178 data/ars_elemental/recipe/wraith_charm.json

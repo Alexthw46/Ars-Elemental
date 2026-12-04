@@ -14,12 +14,9 @@ import alexthw.ars_elemental.common.blocks.upstream.AirUpstreamTile;
 import alexthw.ars_elemental.common.blocks.upstream.MagmaUpstreamTile;
 import alexthw.ars_elemental.common.blocks.upstream.UpstreamBlock;
 import alexthw.ars_elemental.common.blocks.upstream.WaterUpstreamTile;
-import alexthw.ars_elemental.common.items.CasterHolder;
-import alexthw.ars_elemental.common.items.CurioHolder;
-import alexthw.ars_elemental.common.items.Debugger;
-import alexthw.ars_elemental.common.items.FirenandoCharm;
-import alexthw.ars_elemental.common.items.FlashjackCharm;
-import alexthw.ars_elemental.common.items.SirenCharm;
+import alexthw.ars_elemental.common.blocks.wraith_block.DisenchantingAltarBlock;
+import alexthw.ars_elemental.common.blocks.wraith_block.SoulBrazierBlock;
+import alexthw.ars_elemental.common.items.*;
 import alexthw.ars_elemental.common.items.armor.ArmorSet;
 import alexthw.ars_elemental.common.items.bangles.*;
 import alexthw.ars_elemental.common.items.caster_tools.SpellHorn;
@@ -97,6 +94,9 @@ public class ModItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.createBlocks(MODID);
+
+    public static final DeferredHolder<Block, ? extends Block> SOUL_BRAZIER;
+    public static final DeferredHolder<Block, ? extends Block> WRAITH_ALTAR;
 
     public static final DeferredHolder<Block, ? extends Block> MERMAID_ROCK;
     public static final DeferredHolder<Block, ? extends Block> WATER_URN;
@@ -196,8 +196,12 @@ public class ModItems {
     public static final DeferredHolder<Item, FirenandoCharm> FIRENANDO_CHARM;
     public static final DeferredHolder<Item, ModItem> FLASHJACK_SHARDS;
     public static final DeferredHolder<Item, FlashjackCharm> FLASHJACK_CHARM;
+    public static final DeferredHolder<Item, ModItem> WRAITH_SHARDS;
+    public static final DeferredHolder<Item, WraithCharm> WRAITH_CHARM;
 
     public static final DeferredHolder<Item, SpellHorn> SPELL_HORN;
+
+
     public static FoodProperties FLASHPINE_FOOD = new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F)
             .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 30 * 20), .4f)
             .effect(() -> new MobEffectInstance(MobEffects.GLOWING, 30 * 20), .4f)
@@ -207,6 +211,7 @@ public class ModItems {
 
     public static final DeferredHolder<Item, SpawnEggItem> SIREN_SPAWN_EGG;
     public static final DeferredHolder<Item, SpawnEggItem> FLASHJACK_SPAWN_EGG;
+    public static final DeferredHolder<Item, SpawnEggItem> WRAITH_SPAWN_EGG;
 
     static {
 
@@ -222,13 +227,16 @@ public class ModItems {
 
         SIREN_SHARDS = ITEMS.register("siren_shards", () -> new ModItem(itemProps()).withTooltip(Component.translatable("tooltip.siren_shards")));
         FLASHJACK_SHARDS = ITEMS.register("flashjack_shards", () -> new ModItem(itemProps()).withTooltip(Component.translatable("tooltip.flashjack_shards")));
+        WRAITH_SHARDS = ITEMS.register("wraith_shards", () -> new ModItem(itemProps()).withTooltip(Component.translatable("tooltip.wraith_shards")));
 
         SIREN_SPAWN_EGG = ITEMS.register("spawn_egg_siren", () -> new DeferredSpawnEggItem(ModEntities.SIREN_ENTITY, 56063, 3289855, itemProps()));
         FLASHJACK_SPAWN_EGG = ITEMS.register("spawn_egg_flashjack", () -> new DeferredSpawnEggItem(ModEntities.FLASHJACK_ENTITY, 0xFFB233, 4411786, itemProps()));
+        WRAITH_SPAWN_EGG = ITEMS.register("spawn_egg_wraith", () -> new DeferredSpawnEggItem(ModEntities.WRAITH_ENTITY, 0xFFFFFF, 0, itemProps()));
 
         SIREN_CHARM = ITEMS.register("siren_charm", () -> new SirenCharm(itemProps()));
         FIRENANDO_CHARM = ITEMS.register("firenando_charm", () -> new FirenandoCharm(itemProps()));
         FLASHJACK_CHARM = ITEMS.register("flashjack_charm", () -> new FlashjackCharm(itemProps()));
+        WRAITH_CHARM = ITEMS.register("wraith_charm", () -> new WraithCharm());
 
         DEBUG_ICON = ITEMS.register("debug", () -> new Debugger(new Item.Properties()));
         MARK_OF_MASTERY = (DeferredItem<Item>) ITEMS.register("mark_of_mastery", () -> new Item(itemProps()));
@@ -277,6 +285,9 @@ public class ModItems {
         //blocks
         WATER_URN = addBlock("everfull_urn", () -> new EverfullUrnBlock(blockProps(Blocks.CLAY, MapColor.COLOR_BROWN).sound(SoundType.PACKED_MUD).noOcclusion()));
         MERMAID_ROCK = addBlock("mermaid_rock", () -> new MermaidRock(blockProps(Blocks.STONE, MapColor.COLOR_LIGHT_BLUE).sound(SoundType.CORAL_BLOCK).strength(2.0f, 6.0f).noOcclusion().lightLevel(b -> 10)));
+        SOUL_BRAZIER = addBlock("soul_brazier", () -> new SoulBrazierBlock(blockProps(Blocks.STONE, MapColor.COLOR_PURPLE).sound(SoundType.LANTERN).strength(2.0f, 6.0f).noOcclusion().lightLevel(b -> 10)));
+        WRAITH_ALTAR = addBlock("wraith_altar", () -> new DisenchantingAltarBlock(blockProps(Blocks.STONE, MapColor.COLOR_GRAY).sound(SoundType.LANTERN).strength(2.0f, 6.0f).noOcclusion().lightLevel(b -> 10)));
+
         GROUND_BLOSSOM = addBlock("spore_blossom_up", () -> new SporeBlossomGround(blockProps(Blocks.SPORE_BLOSSOM, MapColor.COLOR_PINK).sound(SoundType.SPORE_BLOSSOM).noOcclusion()));
         WATER_UPSTREAM_BLOCK = addBlock("water_upstream", () -> new UpstreamBlock(blockProps(Blocks.STONE, MapColor.COLOR_LIGHT_BLUE).sound(SoundType.STONE).strength(2.0f, 6.0f)) {
             @Override

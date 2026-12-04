@@ -1,11 +1,11 @@
 package alexthw.ars_elemental;
 
-import alexthw.ars_elemental.client.phalanx.CPStyledProjectileModel;
 import alexthw.ars_elemental.common.entity.familiars.FirenandoFamiliar;
 import alexthw.ars_elemental.common.entity.familiars.FirenandoHolder;
 import alexthw.ars_elemental.common.entity.familiars.FlashjackFamiliar;
 import alexthw.ars_elemental.common.entity.familiars.FlashjackHolder;
 import alexthw.ars_elemental.common.entity.familiars.MermaidHolder;
+import alexthw.ars_elemental.common.entity.familiars.WraithHolder;
 import alexthw.ars_elemental.common.glyphs.*;
 import alexthw.ars_elemental.common.glyphs.filters.AerialFilter;
 import alexthw.ars_elemental.common.glyphs.filters.AquaticFilter;
@@ -69,6 +69,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
@@ -78,6 +79,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 
 import static com.alexthw.sauce.api.item.IElementalArmor.damageResistances;
 import static com.alexthw.sauce.registry.ModRegistry.E_TOME_CASTER;
@@ -118,7 +120,6 @@ public class ArsNouveauRegistry {
     }
 
 
-    //    public static final DeferredHolder<IParticleTimelineType<?>, IParticleTimelineType<ProjectileTimeline>> ARC_PROJECTILE_TIMELINE = TIMELINE_DF.init("projectile", () -> new SimpleParticleTimelineType<>(MethodArcProjectile.INSTANCE, ProjectileTimeline.CODEC, ProjectileTimeline.STREAM_CODEC, ProjectileTimeline::new));
     public static final DeferredHolder<IParticleTimelineType<?>, IParticleTimelineType<ProjectileTimeline>> PHALANX_TIMELINE = TIMELINE_DF.register("phalanx", () -> new SimpleParticleTimelineType<>(MethodCarianPhalanx.INSTANCE, ProjectileTimeline.CODEC, ProjectileTimeline.STREAM_CODEC, ProjectileTimeline::new));
     public static final DeferredHolder<IParticleTimelineType<?>, IParticleTimelineType<LingerTimeline>> GRAVITY_TIMELINE = TIMELINE_DF.register("gravity", () -> new SimpleParticleTimelineType<>(EffectGravity.INSTANCE, LingerTimeline.CODEC, LingerTimeline.STREAM_CODEC, LingerTimeline::new));
 
@@ -129,7 +130,7 @@ public class ArsNouveauRegistry {
     @Deprecated
     public static final DocAssets.BlitInfo ANIMA_ICON = new DocAssets.BlitInfo(ArsNouveau.prefix("textures/gui/documentation/doc_icon_anima.png"), 10, 10);
 
-    public static final ModelProperty.Model ARROW_BODY = createModel("arrow");
+    public static final ModelProperty.Model ARROW_BODY = createModel("arrow", false);
     public static final ModelProperty.Model SWORD_BODY = createModel("sword");
     public static final ModelProperty.Model SKULL_BODY = createModel("skull");
     public static final ModelProperty.Model GEAR_BODY = createModel("gear");
@@ -143,15 +144,74 @@ public class ArsNouveauRegistry {
         return createModel(name, true);
     }
 
-    private static ModelProperty.Model createModel(String name, boolean hasAnimation) {
-        var model = new ModelProperty.Model(
-                ArsElemental.prefix(name),
-                new DocAssets.BlitInfo(ArsElemental.prefix("textures/gui/" + name + "_icon.png"), 14, 14),
-                true
-        );
-        if (hasAnimation)
-            CPStyledProjectileModel.ModelToAnim.put(model, ArsElemental.prefix("animations/" + name + ".animations.json"));
-        return model;
+    static {
+
+        ROT_TURRET_BEHAVIOR_MAP.put(MethodHomingProjectile.INSTANCE, new ITurretBehavior() {
+            @Override
+            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
+                EntityHomingProjectileSpell spell = new EntityHomingProjectileSpell(world, resolver);
+                SpellStats stats = resolver.getCastStats();
+                spell.setOwner(fakePlayer);
+                spell.setPos(position.x(), position.y(), position.z());
+                List<Predicate<LivingEntity>> ignore = MethodHomingProjectile.basicIgnores(fakePlayer, stats, resolver.spellContext, resolver);
+                ignore.add(entity -> stats.isSensitive() ? entity instanceof Player p && (p.isSpectator() || p.isCreative()) : entity instanceof Player);
+                spell.setIgnored(ignore);
+                float velocity = MethodHomingProjectile.getProjectileSpeed(stats);
+                if (world.getBlockEntity(pos) instanceof RotatingTurretTile rotatingTurretTile) {
+                    Vec3 vec3d = rotatingTurretTile.getShootAngle().normalize();
+                    spell.shoot(vec3d.x(), vec3d.y(), vec3d.z(), velocity, 0);
+                }
+                world.addFreshEntity(spell);
+            }
+        });
+
+        ROT_TURRET_BEHAVIOR_MAP.put(MethodArcProjectile.INSTANCE, new ITurretBehavior() {
+            @Override
+            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
+                EntityProjectileSpell spell = new EntityProjectileSpell(world, resolver);
+                SpellStats stats = resolver.getCastStats();
+                spell.setGravity(true);
+                spell.setOwner(fakePlayer);
+                spell.setPos(position.x(), position.y(), position.z());
+                float velocity = MethodArcProjectile.getProjectileSpeed(stats);
+                if (world.getBlockEntity(pos) instanceof RotatingTurretTile rotatingTurretTile) {
+                    Vec3 vec3d = rotatingTurretTile.getShootAngle().normalize();
+                    spell.shoot(vec3d.x(), vec3d.y(), vec3d.z(), velocity, 0);
+                }
+                world.addFreshEntity(spell);
+            }
+        });
+
+        TURRET_BEHAVIOR_MAP.put(MethodHomingProjectile.INSTANCE, new ITurretBehavior() {
+            @Override
+            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
+                EntityHomingProjectileSpell spell = new EntityHomingProjectileSpell(world, resolver);
+                SpellStats stats = resolver.getCastStats();
+                float velocity = MethodHomingProjectile.getProjectileSpeed(stats);
+                spell.setOwner(fakePlayer);
+                spell.setPos(position.x(), position.y(), position.z());
+                List<Predicate<LivingEntity>> ignore = MethodHomingProjectile.basicIgnores(fakePlayer, stats, resolver.spellContext, resolver);
+                ignore.add(entity -> stats.isSensitive() ? entity instanceof Player p && (p.isSpectator() || p.isCreative()) : entity instanceof Player);
+                spell.setIgnored(ignore);
+                spell.shoot(direction.getStepX(), direction.getStepY(), direction.getStepZ(), velocity, 0);
+                world.addFreshEntity(spell);
+            }
+        });
+
+        TURRET_BEHAVIOR_MAP.put(MethodArcProjectile.INSTANCE, new ITurretBehavior() {
+            @Override
+            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
+                EntityProjectileSpell spell = new EntityProjectileSpell(world, resolver);
+                SpellStats stats = resolver.getCastStats();
+                float velocity = MethodArcProjectile.getProjectileSpeed(stats);
+                spell.setGravity(true);
+                spell.setOwner(fakePlayer);
+                spell.setPos(position.x(), position.y(), position.z());
+                spell.shoot(direction.getStepX(), direction.getStepY() + 0.25F, direction.getStepZ(), velocity, 0);
+                world.addFreshEntity(spell);
+            }
+        });
+
     }
 
     public static void registerGlyphs() {
@@ -230,10 +290,12 @@ public class ArsNouveauRegistry {
         registeredSpells.add(spellPart);
     }
 
-    public static void registerFamiliars() {
-        FamiliarRegistry.registerFamiliar(new MermaidHolder());
-        FamiliarRegistry.registerFamiliar(new FirenandoHolder());
-        FamiliarRegistry.registerFamiliar(new FlashjackHolder());
+    private static ModelProperty.Model createModel(String name, boolean hasAnimation) {
+        return new ModelProperty.Model(
+                ArsElemental.prefix(name),
+                new DocAssets.BlitInfo(ArsElemental.prefix("textures/gui/" + name + "_icon.png"), 14, 14),
+                true, true, hasAnimation ? new ModelProperty.AnimationConfig(ArsElemental.prefix("animations/" + name + ".animations.json")) : null
+        );
     }
 
     public static void registerPerks() {
@@ -275,24 +337,11 @@ public class ArsNouveauRegistry {
         return List.of(perkSlots, perkSlots, perkSlots, perkSlots);
     }
 
-    public static void addLights() {
-        ITEM_LIGHTMAP.put(ModItems.FLASHING_POD.getId(), 14);
-        LightManager.register(ModEntities.FLASHJACK_ENTITY.get(), p -> 8);
-        LightManager.register(ModEntities.FLASHJACK_FAMILIAR.get(), p -> 8);
-
-        LightManager.register(ModEntities.FIRENANDO_ENTITY.get(), p -> {
-            if (p.level().getBrightness(LightLayer.BLOCK, p.blockPosition()) < 6) {
-                return 10;
-            }
-            return 0;
-        });
-        LightManager.register(ModEntities.FIRENANDO_FAMILIAR.get(), p -> {
-            if (p.level().getBrightness(LightLayer.BLOCK, p.blockPosition()) < 6) {
-                return 10;
-            }
-            return 0;
-        });
-
+    public static void registerFamiliars() {
+        FamiliarRegistry.registerFamiliar(new MermaidHolder());
+        FamiliarRegistry.registerFamiliar(new FirenandoHolder());
+        FamiliarRegistry.registerFamiliar(new FlashjackHolder());
+        FamiliarRegistry.registerFamiliar(new WraithHolder());
     }
 
     public static void postInit() {
@@ -340,70 +389,16 @@ public class ArsNouveauRegistry {
 
     }
 
+    public static void addLights() {
+        ITEM_LIGHTMAP.put(ModItems.FLASHING_POD.getId(), 14);
+        LightManager.register(ModEntities.FLASHJACK_ENTITY.get(), p -> 8);
+        LightManager.register(ModEntities.FLASHJACK_FAMILIAR.get(), p -> 8);
 
-    static {
+        LightManager.register(ModEntities.FIRENANDO_ENTITY.get(), p -> p.level().getBrightness(LightLayer.BLOCK, p.blockPosition()) < 6 ? 10 : 0);
+        LightManager.register(ModEntities.FIRENANDO_FAMILIAR.get(), p -> p.level().getBrightness(LightLayer.BLOCK, p.blockPosition()) < 6 ? 10 : 0);
 
-        ROT_TURRET_BEHAVIOR_MAP.put(MethodHomingProjectile.INSTANCE, new ITurretBehavior() {
-            @Override
-            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
-                EntityHomingProjectileSpell spell = new EntityHomingProjectileSpell(world, resolver);
-                SpellStats stats = resolver.getCastStats();
-                spell.setOwner(fakePlayer);
-                spell.setPos(position.x(), position.y(), position.z());
-                spell.setIgnored(MethodHomingProjectile.basicIgnores(fakePlayer, stats, resolver.spellContext, resolver));
-                float velocity = MethodHomingProjectile.getProjectileSpeed(stats);
-                if (world.getBlockEntity(pos) instanceof RotatingTurretTile rotatingTurretTile) {
-                    Vec3 vec3d = rotatingTurretTile.getShootAngle().normalize();
-                    spell.shoot(vec3d.x(), vec3d.y(), vec3d.z(), velocity, 0);
-                }
-                world.addFreshEntity(spell);
-            }
-        });
-
-        ROT_TURRET_BEHAVIOR_MAP.put(MethodArcProjectile.INSTANCE, new ITurretBehavior() {
-            @Override
-            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
-                EntityProjectileSpell spell = new EntityProjectileSpell(world, resolver);
-                SpellStats stats = resolver.getCastStats();
-                spell.setGravity(true);
-                spell.setOwner(fakePlayer);
-                spell.setPos(position.x(), position.y(), position.z());
-                float velocity = MethodArcProjectile.getProjectileSpeed(stats);
-                if (world.getBlockEntity(pos) instanceof RotatingTurretTile rotatingTurretTile) {
-                    Vec3 vec3d = rotatingTurretTile.getShootAngle().normalize();
-                    spell.shoot(vec3d.x(), vec3d.y(), vec3d.z(), velocity, 0);
-                }
-                world.addFreshEntity(spell);
-            }
-        });
-
-        TURRET_BEHAVIOR_MAP.put(MethodHomingProjectile.INSTANCE, new ITurretBehavior() {
-            @Override
-            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
-                EntityHomingProjectileSpell spell = new EntityHomingProjectileSpell(world, resolver);
-                SpellStats stats = resolver.getCastStats();
-                float velocity = MethodHomingProjectile.getProjectileSpeed(stats);
-                spell.setOwner(fakePlayer);
-                spell.setPos(position.x(), position.y(), position.z());
-                spell.setIgnored(MethodHomingProjectile.basicIgnores(fakePlayer, stats, resolver.spellContext, resolver));
-                spell.shoot(direction.getStepX(), direction.getStepY(), direction.getStepZ(), velocity, 0);
-                world.addFreshEntity(spell);
-            }
-        });
-
-        TURRET_BEHAVIOR_MAP.put(MethodArcProjectile.INSTANCE, new ITurretBehavior() {
-            @Override
-            public void onCast(SpellResolver resolver, ServerLevel world, BlockPos pos, Player fakePlayer, Position position, Direction direction) {
-                EntityProjectileSpell spell = new EntityProjectileSpell(world, resolver);
-                SpellStats stats = resolver.getCastStats();
-                float velocity = MethodArcProjectile.getProjectileSpeed(stats);
-                spell.setGravity(true);
-                spell.setOwner(fakePlayer);
-                spell.setPos(position.x(), position.y(), position.z());
-                spell.shoot(direction.getStepX(), direction.getStepY() + 0.25F, direction.getStepZ(), velocity, 0);
-                world.addFreshEntity(spell);
-            }
-        });
+        LightManager.register(ModEntities.WRAITH_ENTITY.get(), p -> p.level().getBrightness(LightLayer.BLOCK, p.blockPosition()) < 6 ? 10 : 0);
+        LightManager.register(ModEntities.WRAITH_FAMILIAR.get(), p -> p.level().getBrightness(LightLayer.BLOCK, p.blockPosition()) < 6 ? 10 : 0);
 
     }
 

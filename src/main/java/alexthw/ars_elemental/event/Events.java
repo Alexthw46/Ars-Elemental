@@ -1,7 +1,9 @@
 package alexthw.ars_elemental.event;
 
 import alexthw.ars_elemental.ArsElemental;
+import alexthw.ars_elemental.common.blocks.wraith_block.SoulBrazierTile;
 import alexthw.ars_elemental.common.entity.ai.FollowOwnerGoal;
+import alexthw.ars_elemental.common.entity.familiars.WraithFamiliar;
 import alexthw.ars_elemental.registry.ModPotions;
 import alexthw.ars_elemental.registry.ModRegistry;
 import com.alexthw.sauce.api.item.ISchoolFocus;
@@ -33,6 +35,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.item.ItemExpireEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -77,7 +80,8 @@ public class Events {
 
     @SubscribeEvent
     public static void DeathEvent(LivingDeathEvent event) {
-
+        WraithFamiliar.totemEvent(event);
+        if (event.isCanceled()) return;
         //when the player dies, if they have the hymn of order effect, save the effect duration to the player's persistent data.
         if (event.getEntity() instanceof Player player && player.hasEffect(ModPotions.HYMN_OF_ORDER)) {
             MobEffectInstance effect = player.getEffect(ModPotions.HYMN_OF_ORDER);
@@ -206,6 +210,36 @@ public class Events {
             if (level.getBiome(pos).is(FLASHING_BIOME)) {
                 if (pos.getY() < 45 || Monster.isDarkEnoughToSpawn(level, pos, event.getRandom()) || level.getBlockState(pos.below()).is(Blocks.AIR)) {
                     event.setResult(MobSpawnEvent.SpawnPlacementCheck.Result.FAIL);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingExperienceDrop(LivingExperienceDropEvent event) {
+        LivingEntity entity = event.getEntity();
+        Level level = entity.level();
+        if (level.isClientSide || event.getDroppedExperience() <= 0) {
+            return;
+        }
+
+        BlockPos deathPos = entity.blockPosition();
+
+        // Scan nearby blocks for a SoulBrazierTile (only runs on entity death, so negligible cost)
+        for (BlockPos pos : BlockPos.betweenClosed(
+                deathPos.offset(-8, -8, -8),
+                deathPos.offset(8, 8, 8))) {
+
+            if (level.getBlockEntity(pos) instanceof SoulBrazierTile brazier) {
+                int dropped = event.getDroppedExperience();
+                int absorbed = brazier.absorbDroppedXp(dropped);
+
+                if (absorbed > 0) {
+                    event.setDroppedExperience(dropped - absorbed);
+                    if (event.getDroppedExperience() <= 0) {
+                        event.setCanceled(true);
+                    }
+                    return; // Stop after the first brazier claims the XP
                 }
             }
         }

@@ -80,6 +80,9 @@ public class AELootTables extends LootTableProvider {
             list.add(ModItems.MERMAID_ROCK.get());
             dropOther(ModItems.MERMAID_ROCK.get(), Blocks.PRISMARINE);
 
+            list.add(ModItems.WRAITH_ALTAR.get());
+            dropOther(ModItems.WRAITH_ALTAR.get(), Blocks.ENCHANTING_TABLE);
+
             list.add(ModItems.POT_FLASHING_SAPLING.get());
             dropPottedContents(ModItems.POT_FLASHING_SAPLING.get());
 

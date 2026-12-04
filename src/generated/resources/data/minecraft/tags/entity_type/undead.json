@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:ghast",
+    "ars_elemental:wraith_entity",
     "ars_elemental:summon_skelehorse",
     "ars_elemental:summon_wskeleton"
   ]

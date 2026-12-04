@@ -4,6 +4,7 @@
     "ars_elemental:air_upstream",
     "ars_elemental:magma_upstream",
     "ars_elemental:mermaid_rock",
+    "ars_elemental:soul_brazier",
     "ars_elemental:spell_mirror",
     "ars_elemental:air_turret",
     "ars_elemental:fire_turret",
@@ -14,6 +15,7 @@
     "ars_elemental:air_relay",
     "ars_elemental:fire_relay",
     "ars_elemental:earth_relay",
-    "ars_elemental:water_relay"
+    "ars_elemental:water_relay",
+    "ars_elemental:wraith_altar"
   ]
 }
