@@ -15,8 +15,6 @@
   "slots": [
     "armor"
   ],
-  "supported_items": {
-    "type": "neoforge:any"
-  },
+  "supported_items": "#c:armors",
   "weight": 1
 }
