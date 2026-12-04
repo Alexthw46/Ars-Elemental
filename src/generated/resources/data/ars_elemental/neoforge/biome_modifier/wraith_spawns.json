@@ -3,7 +3,7 @@
   "biomes": "#ars_elemental:wraith_spawn",
   "spawners": {
     "type": "ars_elemental:wraith_entity",
-    "maxCount": 2,
+    "maxCount": 1,
     "minCount": 1,
     "weight": 5
   }

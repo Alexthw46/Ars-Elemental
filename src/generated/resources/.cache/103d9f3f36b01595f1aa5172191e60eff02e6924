@@ -1,8 +1,8 @@
-// 1.21.1	2026-12-02T13:06:54.558222	Registries
+// 1.21.1	2026-12-04T11:10:53.8490012	Registries
 e4cc463783f870f2f25a85605fd15a889610a73a data/ars_elemental/neoforge/biome_modifier/common_flashing_archwood.json
 9cf5f8f2fa1647eb4eea1dd6843a999aeb55f2d0 data/ars_elemental/neoforge/biome_modifier/flashjack_spawns.json
 ecd7d81f8315e29351c86d4d97d25f0cf40b56c2 data/ars_elemental/neoforge/biome_modifier/siren_spawns.json
-51d4ea4f25ce22c57cb36e2b95b3bdcf15a3cd88 data/ars_elemental/neoforge/biome_modifier/wraith_spawns.json
+008445e69f9a1a8de7e3caf7dcaffe40805d1dc0 data/ars_elemental/neoforge/biome_modifier/wraith_spawns.json
 8c9ab2291f9ab2e509a343f36d81d93e6ee250cf data/ars_elemental/worldgen/biome/blazing_forest.json
 fc7e17635cd32e7401c3c72743a8da48a9842290 data/ars_elemental/worldgen/biome/cascading_forest.json
 c306086bba43b96192ac1962aab5ce9d2ab50b4e data/ars_elemental/worldgen/biome/flashing_forest.json

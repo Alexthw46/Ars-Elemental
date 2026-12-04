@@ -59,7 +59,7 @@ public class AEWorldgenProvider extends DatapackBuiltinEntriesProvider {
         context.register(FLASHJACK_SPAWN, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(FLASHJACK_SPAWN_TAG, new MobSpawnSettings.SpawnerData(ModEntities.FLASHJACK_ENTITY.get(),
                 7, 1, 2)));
         context.register(WRAITH_SPAWN, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(WRAITH_SPAWN_TAG, new MobSpawnSettings.SpawnerData(ModEntities.WRAITH_ENTITY.get(),
-                5, 1, 2)));
+                5, 1, 1)));
 
         try {
             Holder.Reference<PlacedFeature> TREESET_CMN = context.lookup(Registries.PLACED_FEATURE).get(COMMON_FLASHING_CONFIGURED).orElseThrow();

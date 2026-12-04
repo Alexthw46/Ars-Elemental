@@ -7,6 +7,7 @@ import alexthw.ars_elemental.common.entity.familiars.WraithFamiliar;
 import alexthw.ars_elemental.registry.ModPotions;
 import alexthw.ars_elemental.registry.ModRegistry;
 import com.alexthw.sauce.api.item.ISchoolFocus;
+import com.hollingsworth.arsnouveau.api.event.MaxManaCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -65,6 +66,19 @@ public class Events {
                 }
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void manaCurse(MaxManaCalcEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+        var holder = player.level().holder(ModRegistry.CURSE_MANA);
+        if (holder.isEmpty()) return;
+        int curseCount = 0;
+        for (var armor : player.getArmorSlots())
+            if (armor.getEnchantmentLevel(holder.get()) > 0) curseCount++;
+        event.setReserve(Math.min(event.getReserve() + curseCount * 0.25F, 1F));
     }
 
     @SubscribeEvent

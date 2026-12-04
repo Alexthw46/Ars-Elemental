@@ -5,6 +5,7 @@ import alexthw.ars_elemental.registry.ModRegistry;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.registries.holdersets.AnyHolderSet;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -42,6 +44,15 @@ public class AEEnchantmentProvider extends DatapackBuiltinEntriesProvider {
                 Enchantment.dynamicCost(15, 15),
                 1,
                 EquipmentSlotGroup.OFFHAND
+        )));
+        register(ctx, ModRegistry.CURSE_MANA, Enchantment.enchantment(Enchantment.definition(
+                new AnyHolderSet<>(BuiltInRegistries.ITEM.asLookup()),
+                1,
+                1,
+                Enchantment.dynamicCost(24, 0),
+                Enchantment.dynamicCost(50, 0),
+                1,
+                EquipmentSlotGroup.ARMOR
         )));
     }
 

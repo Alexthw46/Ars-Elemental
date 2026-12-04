@@ -182,6 +182,8 @@ public class AELangDatagen extends LanguageProvider {
         add("enchantment.ars_elemental.mirror_shield.desc", "Shield have a chance to reflect projectile spells");
         add("enchantment.ars_elemental.soulbound", "Soulbound");
         add("enchantment.ars_elemental.soulbound.description", "Preserve items on death.");
+        add("enchantment.ars_elemental.curse_mana", "Mana Seal");
+        add("enchantment.ars_elemental.curse_mana.description", "Locks a quarter of the user's maximum mana while worn.");
         add("ars_nouveau.page.elemental_tweaks", "Elemental Tweaks");
         add("ars_elemental.page.elemental_tweaks", "As long as Ars Elemental is installed, these tweaks will be active:$(br)Enchanter's Shield can trigger reactive on block.$(br)Summoned Lightnings won't destroy items.$(br)Crush can process items if augmented with Sensitive.$(br)Cold Snap deals more damage to mobs that are freezing.$(br)Ignite melts ice blocks into water.");
         add("ars_nouveau.page.flashing_archwood", "Flashing Archwood Trees");
@@ -300,7 +302,7 @@ public class AELangDatagen extends LanguageProvider {
 
         add("tooltip.ars_elemental.collected_essence", "Collected Essence : %s");
         add("tooltip.ars_elemental.syphon", "Experience Syphoon %s");
-        add("tooltip.ars_elemental.soul_extraction", "Soul Extraction Odds: %.0f%%");
+        add("tooltip.ars_elemental.soul_extraction", "Soul Extraction Odds: %.0f");
         add("ars_elemental.focus.shift_info", "Hold %s for more focus info");
         add("tooltip.ars_elemental.focus_element", "Focus attuned to a specific element, empowers some glyphs with new effects.");
         add("tooltip.ars_elemental.focus_boost", "Amplifies and discount glyphs of the %s school.");

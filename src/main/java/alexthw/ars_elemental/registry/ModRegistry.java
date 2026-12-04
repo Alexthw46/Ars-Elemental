@@ -89,8 +89,6 @@ public class ModRegistry {
     public static final ResourceKey<DamageType> WATER_JET = key(Registries.DAMAGE_TYPE, "water_jet");
     public static final ResourceKey<DamageType> CAVITATION = key(Registries.DAMAGE_TYPE, "cavitation");
 
-    public static final ResourceKey<Enchantment> MIRROR = key(Registries.ENCHANTMENT, "mirror_shield");
-
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ELEMENTAL_TAB;
 
     public static final DeferredHolder<MenuType<?>, MenuType<CurioHolderContainer>> CURIO_HOLDER;
@@ -98,7 +96,11 @@ public class ModRegistry {
 
 
     public static final DeferredHolder<BlockStateProviderType<?>, BlockStateProviderType<?>> AE_BLOCKSTATE_PROVIDER;
+
     public static final ResourceKey<Enchantment> SOULBOUND = key(Registries.ENCHANTMENT, "soulbound");
+    public static final ResourceKey<Enchantment> MIRROR = key(Registries.ENCHANTMENT, "mirror_shield");
+    public static final ResourceKey<Enchantment> CURSE_MANA = key(Registries.ENCHANTMENT, "curse_mana");
+
 
     public static void registerRegistries(IEventBus bus) {
         A_MATERIALS.register(bus);

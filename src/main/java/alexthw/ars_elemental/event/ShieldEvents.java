@@ -10,6 +10,7 @@ import com.hollingsworth.arsnouveau.common.items.data.ReactiveCasterData;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
 import com.hollingsworth.arsnouveau.setup.registry.DataComponentRegistry;
 import com.hollingsworth.arsnouveau.setup.registry.EnchantmentRegistry;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -29,17 +31,21 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 
+import java.util.Optional;
+
 @EventBusSubscriber(modid = ArsElemental.MODID)
 public class ShieldEvents {
 
     @SubscribeEvent
-    public static void onBlock(ProjectileImpactEvent event){
+    public static void onBlock(ProjectileImpactEvent event) {
         //if the entity is blocking and the projectile is a spell projectile
         if (event.getProjectile() instanceof EntityProjectileSpell projectileSpell && event.getRayTraceResult() instanceof EntityHitResult result && result.getEntity() instanceof Player player && player.isBlocking()) {
             ItemStack stack = player.getOffhandItem();
             //if the shield is an enchanters shield then check if the shield has the mirror enchantment
             if (stack.getItem() instanceof EnchantersShield) {
-                int level = stack.getEnchantmentLevel(player.level.holderOrThrow(ModRegistry.MIRROR));
+                Optional<Holder.Reference<Enchantment>> holder = player.level().holder(ModRegistry.MIRROR);
+                if (holder.isEmpty()) return;
+                int level = stack.getEnchantmentLevel(holder.get());
                 //bounce back the spell if the random number is less than the level of the enchantment
                 if (level * .25 >= Math.random()) {
                     projectileSpell.setDeltaMovement(projectileSpell.getDeltaMovement().reverse().add(0, 0.2, 0));
@@ -60,7 +66,7 @@ public class ShieldEvents {
     }
 
     @SubscribeEvent
-    public static void onBlockReactive(LivingShieldBlockEvent event){
+    public static void onBlockReactive(LivingShieldBlockEvent event) {
 
         if (!(event.getEntity() instanceof Player player) || player.getCommandSenderWorld().isClientSide)
             return;
@@ -75,7 +81,7 @@ public class ShieldEvents {
     }
 
     @SubscribeEvent
-    public static void onSonicImpact(LivingIncomingDamageEvent event){
+    public static void onSonicImpact(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player && player.getCommandSenderWorld() instanceof ServerLevel level))
             return;
         ItemStack s = player.getOffhandItem();
@@ -104,7 +110,7 @@ public class ShieldEvents {
         Vec3 vec31 = reflectTo.position().add(0.0D, 1.6F, 0.0D).subtract(vec3);
         Vec3 vec32 = vec31.normalize();
 
-        for(int i = 1; i < Mth.floor(vec31.length()) + 7; ++i) {
+        for (int i = 1; i < Mth.floor(vec31.length()) + 7; ++i) {
             Vec3 vec33 = vec3.add(vec32.scale(i));
             level.sendParticles(ParticleTypes.SONIC_BOOM, vec33.x, vec33.y, vec33.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }

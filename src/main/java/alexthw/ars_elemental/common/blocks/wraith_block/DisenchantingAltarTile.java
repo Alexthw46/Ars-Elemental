@@ -93,14 +93,10 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
         super.tick();
         if (level == null) {
             return;
-        } else if (level.isClientSide && (workProgress > 0 || cooldownTicks > 0)) {
-            ParticleOptions particleData = workProgress > 0 ? GlowParticleData.createData(new ParticleColor(
-                    50,
-                    255,
-                    200
-            ), 0.15F, 0.65F, 45) : GlowParticleData.createData(new ParticleColor(
+        } else if (level.isClientSide && cooldownTicks > 0) {
+            ParticleOptions particleData = GlowParticleData.createData(new ParticleColor(
                     200,
-                    155,
+                    105,
                     50
             ), 0.15F, 0.65F, 45);
             // spawn small flames on the four corners
@@ -259,7 +255,7 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
         for (IItemHandler inv : inventories) {
             for (int i = 0; i < inv.getSlots(); i++) {
                 ItemStack s = inv.getStackInSlot(i);
-                if (!s.isEmpty() && s.is(ItemsRegistry.BLANK_PARCHMENT.get()) && s.getCount() >= 1) {
+                if (!s.isEmpty() && s.is(Items.BOOK) && s.getCount() >= 1) {
                     parchmentInv = inv;
                     parchmentSlot = i;
                     break;
@@ -342,9 +338,6 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
                 });
             }
             spawnFailureVfx(level, 1);
-            if (!stack.isEmpty() && EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty()) {
-                tryEjectStack();
-            }
         } else {
             // 20% Hexed Book: Extraction succeeds, but attaches a random Curse to the book
             removeEnchantmentFromHeld(enchant);
@@ -362,6 +355,9 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
 
             insertOrDrop(level, inventories, hexedBook);
             spawnFailureVfx(level, 2);
+        }
+        if (!stack.isEmpty() && EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty()) {
+            tryEjectStack();
         }
     }
 
@@ -574,6 +570,7 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
 
     @Override
     public void getTooltip(List<Component> tooltip) {
+        if (getStack().isEmpty()) return;
         float odds = this.calculateSuccessChance(getStack()) * 100f;
         tooltip.add(
                 Component.translatable("tooltip.ars_elemental.soul_extraction", odds)
