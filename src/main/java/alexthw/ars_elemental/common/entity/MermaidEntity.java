@@ -1,14 +1,17 @@
 package alexthw.ars_elemental.common.entity;
 
 import alexthw.ars_elemental.common.blocks.mermaid_block.MermaidTile;
-import alexthw.ars_elemental.common.entity.ai.DolphinJumpGoal;
 import alexthw.ars_elemental.common.entity.ai.FollowBoatGoalM;
-import alexthw.ars_elemental.common.entity.ai.HybridStrollGoal;
 import alexthw.ars_elemental.common.entity.ai.MermaidAi;
-import alexthw.ars_elemental.common.entity.ai.MermaidChannelGoal;
 import alexthw.ars_elemental.registry.ModEntities;
 import alexthw.ars_elemental.registry.ModItems;
+import alexthw.ars_elemental.registry.ModRegistry;
+import com.google.common.collect.ImmutableList;
 import com.hollingsworth.arsnouveau.api.entity.IDispellable;
+import com.hollingsworth.arsnouveau.api.spell.EntitySpellResolver;
+import com.hollingsworth.arsnouveau.api.spell.Spell;
+import com.hollingsworth.arsnouveau.api.spell.SpellContext;
+import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.LivingCaster;
 import com.hollingsworth.arsnouveau.api.util.NBTUtil;
 import com.hollingsworth.arsnouveau.api.util.SummonUtil;
 import com.hollingsworth.arsnouveau.client.ClientInfo;
@@ -16,7 +19,6 @@ import com.hollingsworth.arsnouveau.client.particle.GlowParticleData;
 import com.hollingsworth.arsnouveau.client.particle.ParticleUtil;
 import com.hollingsworth.arsnouveau.common.advancement.ANCriteriaTriggers;
 import com.hollingsworth.arsnouveau.common.block.tile.IAnimationListener;
-import com.hollingsworth.arsnouveau.common.entity.goal.GoBackHomeGoal;
 import com.hollingsworth.arsnouveau.common.items.data.ICharmSerializable;
 import com.hollingsworth.arsnouveau.common.items.data.PersistentFamiliarData;
 import com.mojang.serialization.Dynamic;
@@ -45,10 +47,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.ai.sensing.Sensor;
+import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Drowned;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -92,6 +98,20 @@ public class MermaidEntity extends PathfinderMob implements GeoEntity, IAnimatio
     public static final EntityDataAccessor<Boolean> JUMPING = SynchedEntityData.defineId(MermaidEntity.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<String> COLOR = SynchedEntityData.defineId(MermaidEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<Optional<BlockPos>> HOME = SynchedEntityData.defineId(MermaidEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    protected static final ImmutableList<MemoryModuleType<?>> MEMORY_TYPES = ImmutableList.of(
+            MemoryModuleType.WALK_TARGET,
+            MemoryModuleType.LOOK_TARGET,
+            MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
+            MemoryModuleType.PATH,
+            MemoryModuleType.NEAREST_LIVING_ENTITIES,
+            MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,
+            MemoryModuleType.NEAREST_PLAYERS,
+            MemoryModuleType.NEAREST_VISIBLE_PLAYER,
+            MemoryModuleType.ATTACK_TARGET,
+            MemoryModuleType.ATTACK_COOLING_DOWN,
+            MemoryModuleType.HAS_HUNTING_COOLDOWN
+    );
+
     private final RawAnimation swim = RawAnimation.begin().thenLoop("swim");
     private final RawAnimation idle = RawAnimation.begin().thenLoop("idle");
     public int channelCooldown;
@@ -108,24 +128,36 @@ public class MermaidEntity extends PathfinderMob implements GeoEntity, IAnimatio
         setTamed(tamed);
     }
 
-    @Override
-    protected @NotNull Brain<?> makeBrain(@NotNull Dynamic<?> p_149138_) {
-        return MermaidAi.makeBrain((Brain<MermaidEntity>) this.brainProvider().makeBrain(p_149138_));
-    }
+    protected static final ImmutableList<SensorType<? extends Sensor<? super MermaidEntity>>> SENSOR_TYPES = ImmutableList.of(
+            SensorType.NEAREST_LIVING_ENTITIES,
+            SensorType.NEAREST_PLAYERS,
+            ModRegistry.DROWNED_TARGET_SENSOR.get()
+    );
 
     @Override
     public @NotNull Brain<MermaidEntity> getBrain() {
         return (Brain<MermaidEntity>) super.getBrain();
     }
 
+    static Spell spell;
+
+    public static void castSpell(LivingEntity livingEntity) {
+        // Cannot decode the binary during construction phase
+        if (spell == null) {
+            spell = Spell.fromBinaryBase64("H4sIAAAAAAAA/+1VUW+bMBD+L35mFVRj2vK6RepLtKrZ2zShw1yIJ2Mj2yRhEf99hyEhpDRqu7RP4wF85nx33/ed7T2zulIZm+2bgBnkokQ2+8nA2AQlFqgcyFku63KdcDACVFKuQYLasWDSaQsOTZ3kBjbYuyhdbRCq3gF3DlWWOFEg+xWwEowTXOIPsqVQlHw/WnTIRtMrCcLMVyvkrjUL7YRW7ag0ulxA2WFwdYtgFENpitsMub6X7Up7WIo0i/ZR4t456QLuh0onEuA2yaXeEmBbpfdPxuRaanMa6+thgl63cRywvP0GLGWz6HM4CYZT5Q6UawE5odw3YSGVSAo6U2FDzzQHhxLb/xysW/ayH/UfBiI7WwxFKkjkhP6j8QonZKLxpArH12wW3tzGjW8hq+UGH0X3ZRkQ8rKAo7SFzlB6dihoZfgB09Bz2qQD5xMRLhIehz3fHeH++yLCVyAtNuMmJ4zKUjZUvG7zjO0oCp9UyLPz4ja1JaInul4IteyM8IaQ1QvYndq7P2cONHHqcYYjQ2WF8xCOw4hWGchEZb3eRHwJW9Xvh+X93fxhzs7CvPsuupKoz9pGWj34bhcqf82xlFbGurcSPB4r/uE4NXJ6hujxqeZR2D3Rxy9hFH2Krt4DdL+kVUpKXOkofW0XXDxLhyK7Lli2FPy/mK5wMU38JyJ+E7GiZ1tB0XoQIP4vJTZ/AQgH9pL4CAAA");
+        }
+        EntitySpellResolver resolver = new EntitySpellResolver(new SpellContext(livingEntity.level(), spell, livingEntity, new LivingCaster(livingEntity)));
+        resolver.onCast(ItemStack.EMPTY, livingEntity.level());
+    }
+
+    @Override
+    protected @NotNull Brain<?> makeBrain(@NotNull Dynamic<?> p_149138_) {
+        return MermaidAi.makeBrain(this.brainProvider().makeBrain(p_149138_));
+    }
+
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new HybridStrollGoal(this, 1.0f, 40));
-        goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6F));
-        goalSelector.addGoal(4, new DolphinJumpGoal(this, 10));
-        goalSelector.addGoal(5, new GoBackHomeGoal(this, this::getHome, 20, () -> this.getHome() != null));
         goalSelector.addGoal(8, new FollowBoatGoalM(this, () -> this.getHome() == null));
-        goalSelector.addGoal(5, new MermaidChannelGoal(this));
     }
 
     @Override
@@ -167,8 +199,8 @@ public class MermaidEntity extends PathfinderMob implements GeoEntity, IAnimatio
     }
 
     @Override
-    public boolean hurt(@Nonnull DamageSource source, float p_70097_2_) {
-        return SummonUtil.canSummonTakeDamage(source) && super.hurt(source, p_70097_2_);
+    protected Brain.@NotNull Provider<MermaidEntity> brainProvider() {
+        return Brain.provider(MEMORY_TYPES, SENSOR_TYPES);
     }
 
     //Dolphin inheritance
@@ -359,6 +391,19 @@ public class MermaidEntity extends PathfinderMob implements GeoEntity, IAnimatio
 
     public void setChannelingEntity(int entityID) {
         this.entityData.set(CHANNELING_ENTITY, entityID);
+    }
+
+    @Override
+    public boolean hurt(@Nonnull DamageSource source, float p_70097_2_) {
+        boolean hurt = isTamed() ? SummonUtil.canSummonTakeDamage(source) && super.hurt(source, p_70097_2_) : super.hurt(source, p_70097_2_);
+        if (hurt && level() instanceof ServerLevel && source.getEntity() instanceof Drowned)
+            getBrain().eraseMemory(MemoryModuleType.HAS_HUNTING_COOLDOWN);
+        return hurt;
+    }
+
+    @Override
+    public boolean isAlliedTo(@NotNull Entity entity) {
+        return !(entity instanceof Zombie) || super.isAlliedTo(entity);
     }
 
 

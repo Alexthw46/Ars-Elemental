@@ -3,6 +3,7 @@ package alexthw.ars_elemental.registry;
 import alexthw.ars_elemental.common.CasterHolderContainer;
 import alexthw.ars_elemental.common.CurioHolderContainer;
 import alexthw.ars_elemental.common.components.ElementProtectionFlag;
+import alexthw.ars_elemental.common.entity.ai.DrownedTargetSensor;
 import alexthw.ars_elemental.common.items.CasterHolder;
 import alexthw.ars_elemental.common.items.CurioHolder;
 import alexthw.ars_elemental.recipe.ConfigCondition;
@@ -27,6 +28,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -70,6 +72,7 @@ public class ModRegistry {
     public static final DeferredRegister<BlockStateProviderType<?>> BS_PROVIDERS = DeferredRegister.create(Registries.BLOCK_STATE_PROVIDER_TYPE, MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, MODID);
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, MODID);
+    public static final DeferredRegister<SensorType<?>> SENSORS = DeferredRegister.create(BuiltInRegistries.SENSOR_TYPE, MODID);
 
     public static final TagKey<Item> BLACKLIST_BAGGABLE = ItemTags.create(prefix("blacklist_bag_item"));
 
@@ -100,7 +103,12 @@ public class ModRegistry {
     public static final ResourceKey<Enchantment> SOULBOUND = key(Registries.ENCHANTMENT, "soulbound");
     public static final ResourceKey<Enchantment> MIRROR = key(Registries.ENCHANTMENT, "mirror_shield");
     public static final ResourceKey<Enchantment> CURSE_MANA = key(Registries.ENCHANTMENT, "curse_mana");
+    public static final DeferredHolder<SensorType<?>, SensorType<DrownedTargetSensor>> DROWNED_TARGET_SENSOR = SENSORS.register("target_sensor", () -> new SensorType<>(DrownedTargetSensor::new));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ElementProtectionFlag>> P4E = D_COMPONENTS.registerComponentType("p4e", (builder) -> builder.persistent(ElementProtectionFlag.CODEC).networkSynchronized(ElementProtectionFlag.STREAM_CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SOUL_FRACTURES = D_COMPONENTS.registerComponentType("soul_fractures", builder -> builder
+            .persistent(Codec.INT)
+            .networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static void registerRegistries(IEventBus bus) {
         A_MATERIALS.register(bus);
@@ -120,15 +128,10 @@ public class ModRegistry {
         BS_PROVIDERS.register(bus);
         TABS.register(bus);
         D_COMPONENTS.register(bus);
+        SENSORS.register(bus);
         bus.addListener(ModTiles::addBlocksToTiles);
         bus.addListener(ModRegistry::registerCapabilities);
     }
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ElementProtectionFlag>> P4E = D_COMPONENTS.registerComponentType("p4e", (builder) -> builder.persistent(ElementProtectionFlag.CODEC).networkSynchronized(ElementProtectionFlag.STREAM_CODEC));
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SOUL_FRACTURES = D_COMPONENTS.registerComponentType("soul_fractures", builder -> builder
-            .persistent(Codec.INT)
-            .networkSynchronized(ByteBufCodecs.VAR_INT));
-
     public static final DeferredHolder<RecipeType<?>, RecipeType<NetheriteUpgradeRecipe>> NETHERITE_UP;
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NetheriteUpgradeRecipe>> NETHERITE_UP_SERIALIZER;
     public static final DeferredHolder<RecipeType<?>, RecipeType<HeadCutRecipe>> HEAD_CUT;

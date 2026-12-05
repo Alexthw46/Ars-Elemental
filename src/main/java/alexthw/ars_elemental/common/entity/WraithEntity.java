@@ -236,7 +236,7 @@ public class WraithEntity extends AbstractFlyingCreature implements GeoEntity, R
 
     @Override
     public boolean hurt(@NotNull DamageSource pSource, float pAmount) {
-        return isTamed() && SummonUtil.canSummonTakeDamage(pSource) && super.hurt(pSource, pAmount) || !isTamed() && super.hurt(pSource, pAmount);
+        return isTamed() ? SummonUtil.canSummonTakeDamage(pSource) && super.hurt(pSource, pAmount) : super.hurt(pSource, pAmount);
     }
 
     protected void addGoalsAfterConstructor() {

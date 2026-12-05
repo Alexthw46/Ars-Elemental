@@ -182,7 +182,7 @@ public class AELangDatagen extends LanguageProvider {
         add("enchantment.ars_elemental.mirror_shield.desc", "Shield have a chance to reflect projectile spells");
         add("enchantment.ars_elemental.soulbound", "Soulbound");
         add("enchantment.ars_elemental.soulbound.description", "Preserve items on death.");
-        add("enchantment.ars_elemental.curse_mana", "Mana Seal");
+        add("enchantment.ars_elemental.curse_mana", "Curse of Mana Sealing");
         add("enchantment.ars_elemental.curse_mana.description", "Locks a quarter of the user's maximum mana while worn.");
         add("ars_nouveau.page.elemental_tweaks", "Elemental Tweaks");
         add("ars_elemental.page.elemental_tweaks", "As long as Ars Elemental is installed, these tweaks will be active:$(br)Enchanter's Shield can trigger reactive on block.$(br)Summoned Lightnings won't destroy items.$(br)Crush can process items if augmented with Sensitive.$(br)Cold Snap deals more damage to mobs that are freezing.$(br)Ignite melts ice blocks into water.");

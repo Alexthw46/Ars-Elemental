@@ -495,7 +495,7 @@
   "effect.ars_elemental.venom.description": "The target is poisoned with a deadly venom and takes more damage from poison spores.",
   "effect.ars_elemental.watery_grave": "Watery Grave",
   "effect.ars_elemental.watery_grave.description": "Makes the target sink and run out of air quicker.",
-  "enchantment.ars_elemental.curse_mana": "Mana Seal",
+  "enchantment.ars_elemental.curse_mana": "Curse of Mana Sealing",
   "enchantment.ars_elemental.curse_mana.description": "Locks a quarter of the user's maximum mana while worn.",
   "enchantment.ars_elemental.mirror_shield": "Spell Reflection",
   "enchantment.ars_elemental.mirror_shield.desc": "Shield have a chance to reflect projectile spells",
