@@ -1,5 +1,6 @@
 package alexthw.ars_elemental.common.blocks.wraith_block;
 
+import alexthw.ars_elemental.ConfigHandler.Common;
 import alexthw.ars_elemental.common.entity.WraithEntity;
 import alexthw.ars_elemental.registry.ModRegistry;
 import alexthw.ars_elemental.registry.ModTiles;
@@ -23,6 +24,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
@@ -48,7 +50,6 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
     public static final int POST_EXTRACTION_COOLDOWN = 160; // 8s grace window after a strip attempt
 
     private static final int SOURCE_RANGE = 6;
-    private static final int BASE_SOURCE_COST = 500;
 
     protected ItemStack stack = ItemStack.EMPTY;
     private int workProgress = 0;
@@ -175,10 +176,10 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
         if (!hasBook) return false;
 
         for (Holder<Enchantment> enchant : enchantments.keySet()) {
-            int levelVal = enchantments.getLevel(enchant);
+            int enchantLevel = enchantments.getLevel(enchant);
             float rarityMult = getRarityMultiplier(enchant);
-            int sourceCost = Math.round(BASE_SOURCE_COST * levelVal * rarityMult);
-            int gemCost = Math.max(1, levelVal * (enchant.is(EnchantmentTags.TREASURE) ? 2 : 1));
+            int sourceCost = Math.round(Common.DISENCHANT_MANA_SCALING.get() * enchantLevel * rarityMult);
+            int gemCost = Math.max(1, enchantLevel * (enchant.is(EnchantmentTags.TREASURE) ? 2 : 1));
 
             boolean hasGems = hasItemCount(inventories, s -> s.is(ItemsRegistry.GREATER_EXPERIENCE_GEM.get()), gemCost);
             boolean hasSource = SourceUtil.hasSourceNearby(worldPosition, serverLevel, SOURCE_RANGE, sourceCost);
@@ -246,7 +247,7 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
 
         // 2. Calculate Source & Gem catalyst costs
         float rarityMult = getRarityMultiplier(targetEnchant);
-        int sourceCost = Math.round(500 * enchantLevel * rarityMult);
+        int sourceCost = Math.round(Common.DISENCHANT_MANA_SCALING.get() * enchantLevel * rarityMult);
         int gemCost = Math.max(1, enchantLevel * (targetEnchant.is(EnchantmentTags.TREASURE) ? 2 : 1));
 
         // 3. Locate catalysts across all adjacent inventories
@@ -318,7 +319,7 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
                                int enchantLevel, RandomSource random) {
         float roll = random.nextFloat();
 
-        if (roll < 0.50f) {
+        if (roll < Common.DESTROYED_FAILURE_CHANCE.get()) {
             // 50% Soul Shatter: Item breaks into consolation Experience Gems
             this.stack = ItemStack.EMPTY;
             this.workProgress = 0;
@@ -326,12 +327,12 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
             insertOrDrop(level, inventories, new ItemStack(ItemsRegistry.GREATER_EXPERIENCE_GEM.get(), salvageGems));
             spawnFailureVfx(level, 0);
 
-        } else if (roll < 0.80f) {
+        } else if (roll < (Common.DESTROYED_FAILURE_CHANCE.get() + Common.DURABILITY_FAILURE_CHANCE.get())) {
             // 30% Enchantment Burn: Target enchant is lost & item takes 33% max durability damage
             removeEnchantmentFromHeld(enchant);
             incrementFractures(stack);
             if (stack.isDamageableItem()) {
-                int dmg = Math.max(1, stack.getMaxDamage() / 3);
+                int dmg = Math.max(1, Mth.floor(stack.getMaxDamage() * Common.DURABILITY_FAILURE_LOSS.get()));
                 stack.hurtAndBreak(dmg, level, null, item -> {
                     this.stack = ItemStack.EMPTY;
                     this.workProgress = 0;
@@ -350,11 +351,13 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
             for (var curse : curses) {
                 curseList.add(curse);
             }
-            var curse = curseList.get(random.nextInt(curseList.size()));
-            hexedBook.enchant(curse, 1);
+            if (!curseList.isEmpty()) {
+                var curse = curseList.get(random.nextInt(curseList.size()));
+                hexedBook.enchant(curse, 1);
 
-            insertOrDrop(level, inventories, hexedBook);
-            spawnFailureVfx(level, 2);
+                insertOrDrop(level, inventories, hexedBook);
+                spawnFailureVfx(level, 2);
+            }
         }
         if (!stack.isEmpty() && EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty()) {
             tryEjectStack();
@@ -406,15 +409,15 @@ public class DisenchantingAltarTile extends SummoningTile implements Container, 
 
     public float calculateSuccessChance(ItemStack stack) {
         int fractures = stack.getOrDefault(ModRegistry.SOUL_FRACTURES.get(), 0);
-        float damagePenalty = 0f;
+        double damagePenalty = 0f;
 
         if (stack.isDamageableItem() && stack.getMaxDamage() > 0) {
             float damageRatio = (float) stack.getDamageValue() / (float) stack.getMaxDamage();
-            damagePenalty = 0.25f * damageRatio;
+            damagePenalty = Common.DURABILITY_DISENCHANT_PENALTY.get() * damageRatio;
         }
 
-        float chance = 0.95f - (0.25f * fractures) - damagePenalty;
-        return Math.max(0.15f, chance);
+        double chance = (0.95 - (Common.SOUL_FRACTURE_DISENCHANT_PENALTY.get() * fractures) - damagePenalty);
+        return (float) Math.max(Common.MINIMUM_SUCCESS_CHANCE.get(), chance);
     }
 
     private float getRarityMultiplier(Holder<Enchantment> enchant) {

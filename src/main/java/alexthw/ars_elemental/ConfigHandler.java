@@ -36,6 +36,15 @@ public class ConfigHandler {
         public static ModConfigSpec.DoubleValue SIREN_TREASURE_BONUS;
         public static ModConfigSpec.IntValue SIREN_QUANTITY_CAP;
 
+        public static ModConfigSpec.IntValue DISENCHANT_MANA_SCALING;
+        public static ModConfigSpec.DoubleValue MINIMUM_SUCCESS_CHANCE;
+        public static ModConfigSpec.DoubleValue DURABILITY_DISENCHANT_PENALTY;
+        public static ModConfigSpec.DoubleValue SOUL_FRACTURE_DISENCHANT_PENALTY;
+        public static ModConfigSpec.DoubleValue DURABILITY_FAILURE_LOSS;
+        public static ModConfigSpec.DoubleValue DESTROYED_FAILURE_CHANCE;
+        public static ModConfigSpec.DoubleValue DURABILITY_FAILURE_CHANCE;
+
+
         public static ModConfigSpec.IntValue WATER_URN_COST;
         public static ModConfigSpec.IntValue AIR_ELEVATOR_COST;
         public static ModConfigSpec.IntValue LAVA_ELEVATOR_COST;
@@ -105,6 +114,16 @@ public class ConfigHandler {
             SIREN_QUANTITY_CAP = builder.comment("Max number of items a siren shrine can produce per cycle.").defineInRange("mermaidQuantityCap", 5, 0, 300);
             builder.pop();
 
+            builder.push("Wraith Disenchanting");
+            DISENCHANT_MANA_SCALING = builder.comment("How much source wraiths consume to attempt enchantment extraction. Base value is multiplied by enchantment level and doubled for treasure enchantments").defineInRange("disenchantBaseCost", 500, 1, 1000000);
+            SOUL_FRACTURE_DISENCHANT_PENALTY = builder.comment("How much each soul fracture reduce the success chance of enchantment extraction.").defineInRange("soul_fracture_penalty", 0.25, 0, 1);
+            DURABILITY_DISENCHANT_PENALTY = builder.comment("How much missing durability percentage reduce the success chance of enchantment extraction.").defineInRange("durability_penalty", 0.25, 0, 1);
+            MINIMUM_SUCCESS_CHANCE = builder.comment("Minimum success chance guaranteed despite the penalties on the item").defineInRange("minimum_success_rate", 0.15, 0, 1);
+            DURABILITY_FAILURE_LOSS = builder.comment("In case of failure with durability loss, how much max durability is consumed from the item.").defineInRange("durability_loss_failure", 0.33, 0, 1);
+            DESTROYED_FAILURE_CHANCE = builder.comment("In case of failure, first to roll. Chance for the item to be destroyed and turned into experience gems").defineInRange("destroyed_failure_chance", 0.5, 0, 1);
+            DURABILITY_FAILURE_CHANCE = builder.comment("In case of failure, second to roll, leftover chances end up in cursed books. Chance for the enchantment to be lost and the item damaged.").defineInRange("durability_loss_failure_chance", 0.3, 0, 1);
+            builder.pop();
+
             builder.push("Source cost");
 
             WATER_URN_COST = builder.comment("How much source does the water urn consume.").defineInRange("waterUrnCost", 100, 0, 10000);
@@ -127,7 +146,7 @@ public class ConfigHandler {
 
             builder.pop();
 
-            builder.push("Mobs-Disabled");
+            builder.push("Mobs");
 
             MAGES_AGGRO = builder.comment("If true, the wandering mages will target players too, unless they wear the focus of the same school.").define("magesAggro", true);
 
