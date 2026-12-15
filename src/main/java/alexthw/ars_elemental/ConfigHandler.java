@@ -114,8 +114,8 @@ public class ConfigHandler {
             SIREN_QUANTITY_CAP = builder.comment("Max number of items a siren shrine can produce per cycle.").defineInRange("mermaidQuantityCap", 5, 0, 300);
             builder.pop();
 
-            builder.push("Wraith Disenchanting");
-            DISENCHANT_MANA_SCALING = builder.comment("How much source wraiths consume to attempt enchantment extraction. Base value is multiplied by enchantment level and doubled for treasure enchantments").defineInRange("disenchantBaseCost", 500, 1, 1000000);
+            builder.push("Hexlicht Disenchanting");
+            DISENCHANT_MANA_SCALING = builder.comment("How much source hexlicht consume to attempt enchantment extraction. Base value is multiplied by enchantment level and doubled for treasure enchantments").defineInRange("disenchantBaseCost", 500, 1, 1000000);
             SOUL_FRACTURE_DISENCHANT_PENALTY = builder.comment("How much each soul fracture reduce the success chance of enchantment extraction.").defineInRange("soul_fracture_penalty", 0.25, 0, 1);
             DURABILITY_DISENCHANT_PENALTY = builder.comment("How much missing durability percentage reduce the success chance of enchantment extraction.").defineInRange("durability_penalty", 0.25, 0, 1);
             MINIMUM_SUCCESS_CHANCE = builder.comment("Minimum success chance guaranteed despite the penalties on the item").defineInRange("minimum_success_rate", 0.15, 0, 1);

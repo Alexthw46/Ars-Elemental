@@ -1,3 +1,13 @@
+# 1.21.1 - 0.7.12.x
+
+- Added Hexlicht, Soul Brazier and Disenchanting Altar.
+- Small tweak to discharge vfx and geyser particles
+- Restyled mages and WW spells
+- Added curse of mana seal (locks 1/4 of user's mana per piece )
+- Updated starbuncle shrine structure
+- Added config values for the disenchanting altar
+- Updated Sauce to 0.77.x
+
 # 1.21.1 - 0.7.11.0
 
 Beta version, content might differ in release versions:
